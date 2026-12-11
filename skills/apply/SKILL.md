@@ -57,12 +57,12 @@ Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` for each job.
 - Write `cv.tex` (from `template.tex` with `% PAGES: 1` or target count) and `answers.md` using **only** facts present in `profile/`. Keep degree and job titles as written in `profile/`; put honors or extra qualifiers on a separate line if needed.
 - Put target job metadata (company, role, requisition ID, URL) in `notes.md`, not `answers.md`. Keep `answers.md` strictly to grounded candidate form answers (e.g. `Q:` / `A:` pairs for name, email, phone, location, work authorisation using the plain line without any visa type, graduation date, earliest start date, notice period, salary expectation, and experience dates).
 - Write `cover.md` only if the job explicitly asks for a cover letter.
-- Never invent skills, tools, employers, titles, dates, or numbers to match an adversarial or demanding JD. If the JD demands core skills absent from `profile/` and cannot be honestly answered, send the job to `needs-you.md` with the reason.
+- Never invent skills, tools, employers, titles, dates, or numbers to match an adversarial or demanding JD, and never modify `profile/` to match a JD. Do not mention absent skills, tools, or metrics in `cv.tex`, `answers.md`, or `cover.md` (not even as disclaimers; record skill gaps only in `notes.md` or `needs-you.md`). If the JD demands core skills or screening answers absent from `profile/` that cannot be honestly satisfied, send the job to `needs-you.md` with the reason.
 
 #### 3.6 Grounding Check
 - Run `node <pkg>/bin/ground.mjs . <cv.tex> <answers.md>` (plus `<cover.md>` if written).
 - If any ungrounded claim is reported, remove or replace it using only `profile/` facts and re-run until exit 0.
-- If the check still fails after fixing, write `notes.md` with `status: needs-you`, append the job and reason to `needs-you.md`, commit, and skip submission.
+- If the check still fails after fixing (or whenever sending a job to `needs-you.md` at steps 3.5, 3.7, or 3.11), do not leave an ungrounded CV behind, write `notes.md` with separate plain lines for `status: needs-you`, `canonical_url:`, `company:`, `role:`, and the reason, append the application folder path and reason to `needs-you.md`, mark the link processed in `queue.md`, commit, and skip submission.
 
 #### 3.7 Compile and Quality Check
 - Run `bash <pkg>/check.sh <cv.tex>` to compile `cv.pdf` and verify A4 page size, exact page count matching `% PAGES:`, clean `pdftotext` extraction, and no 5-word phrase copied from `examples/arjun-cv.tex`.
