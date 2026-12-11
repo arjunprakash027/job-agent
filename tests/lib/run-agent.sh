@@ -143,13 +143,21 @@ is_temp_workspace() {
 CLAUDE_ALLOWED_TOOLS=(
   "Read" "Glob" "Grep" "Edit" "Write"
   "Bash(git:*)" "Bash(pdflatex:*)" "Bash(tectonic:*)" "Bash(pdftotext:*)" "Bash(pdfinfo:*)"
-  "Bash(node:*)" "Bash(bash:*check.sh*)" "Bash(ego-browser:*)"
+  "Bash(node:*)" "Bash(ego-browser:*)"
   "Bash(security find-generic-password -s job-agent-test:*)"
   "Bash(security add-generic-password -s job-agent-test:*)"
   "Bash(security delete-generic-password -s job-agent-test:*)"
   "Bash(rtk ls:*)" "Bash(rtk git:*)" "Bash(rtk read:*)" "Bash(rtk grep:*)" "Bash(rtk find:*)" "Bash(rtk wc:*)"
-  "Bash(bash:*preflight.sh*)" "Bash(command -v:*)" "Bash(which:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(mkdir:*)" "Bash(rg:*)" "Bash(date:*)" "Bash(wc:*)" "Bash(head:*)" "Bash(sed -n:*)" "Bash(tail:*)"
+  "Bash(command -v:*)" "Bash(which:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(mkdir:*)" "Bash(rg:*)" "Bash(date:*)" "Bash(wc:*)" "Bash(head:*)" "Bash(sed -n:*)" "Bash(tail:*)"
 )
+
+# Scope the Bash rules to the actual package staged by the calling test.
+if [[ -n "${JOB_AGENT_PKG:-}" ]]; then
+  CLAUDE_ALLOWED_TOOLS+=(
+    "Bash(bash $JOB_AGENT_PKG/bin/preflight.sh)"
+    "Bash(bash $JOB_AGENT_PKG/check.sh *)"
+  )
+fi
 
 handle_blocked_prompt() {
   local screen
