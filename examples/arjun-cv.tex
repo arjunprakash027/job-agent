@@ -1,0 +1,220 @@
+%-------------------------
+% Canonical base CV. Based on Jake Gutierrez's resume template (MIT): github.com/jakegut/resume
+% Reference CV for job-agent: shows layout, tone and bullet style only. Never copy its facts.
+% PAGES: 2 reason: master CV for outreach and hiring-manager reads in Ireland, projects need page two; omitted: small coursework and learning projects (HandcraftedML, Story Teller, Kafka sensor demo, tax calculators); alternative compared: one page, which drops all projects, LightGBM and Imaginorlabs
+%-------------------------
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdftitle={Arjun Prakash - CV}, pdfauthor={Arjun Prakash}}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small Arjun Prakash \textbar{} arjunprakash.online}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Bold, not small caps: some parsers (e.g. Textkernel via Personio) mis-read small caps.
+\titleformat{\section}{
+  \vspace{-4pt}\bfseries\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\ifPDFTeX
+  \pdfgentounicode=1
+  % Emits real space characters so PDF text extractors separate words.
+  \pdfinterwordspaceon
+\fi
+
+\newcommand{\resumeItem}[1]{\item\normalsize{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\finend}{Oct 2026}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge Arjun Prakash} \\ \vspace{1pt}
+    \small Dublin, Ireland \textbar{}
+    \href{https://arjunprakash.online}{arjunprakash.online} \\ \vspace{1pt}
+    \small \href{https://linkedin.com/in/arjunprakash027}{linkedin.com/in/arjunprakash027} \textbar{}
+    \href{https://github.com/arjunprakash027}{github.com/arjunprakash027} \\ \vspace{2pt}
+    \small Software engineer who builds backend services, data pipelines and AI agents in Python, Ruby and Go. Uses AI in daily engineering work, built a personal AI assistant, and builds finance and forecasting models in his own time.
+\end{center}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Intercom (now Fin, a Salesforce company)}{Dublin, Ireland}
+      {Software Engineering Intern}{May 2026 -- \finend}
+      \resumeItemListStart
+        \resumeItem{Fixed customer-reported defects in an AI support agent and its workflow engine by tracing production logs and adding regression tests in RSpec}
+        \resumeItem{Resolved ordering and data-consistency bugs in automated conversation routing, with bounded retries for replication lag}
+        \resumeItem{Moved latency-sensitive message processing to background workers on AWS SQS}
+        \resumeItem{Built React/TypeScript product features with Vitest and React Testing Library coverage, and improved Ruby on Rails search}
+        \resumeItem{Built Claude Code tooling that turns bug reports into checked fixes, and a CI step that auto-approves low-risk changes}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Jman Group Ltd.}{UK and India}
+      {Software Engineer}{Jan 2024 -- Jun 2025}
+      \resumeItemListStart
+        \resumeItem{Built a production ML system that generated \$7M revenue impact, covering model development, data analytics and backend engineering}
+        \resumeItem{Built many Django and FastAPI services, from simple apps to optimisation tools and multi-tenant software, for millions of daily transactions}
+        \resumeItem{Built data pipelines with Azure Data Factory, dbt and Snowflake; SQL improvements cut processing time by 50\%}
+        \resumeItem{Developed a Python SDK around AWS S3, Lambda, EC2 and Azure APIs, reducing developer onboarding time by 60\%}
+      \resumeItemListEnd
+    \resumeSubheading
+      {LightGBM (Microsoft / lightgbm-org)}{Open source}
+      {Open Source Contributor, Python package}{Jan 2026 -- Apr 2026}
+      \resumeItemListStart
+        \resumeItem{Fixed a parameter-routing bug in Booster.refit() that raised false warnings for categorical features (PR \#7124, merged)}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Imaginorlabs Pvt Ltd.}{India}
+      {Software Engineer Intern}{Sep 2022 -- Mar 2023}
+      \resumeItemListStart
+        \resumeItem{Built a computer vision document processing application in Python and Django, handling thousands of daily requests}
+        \resumeItem{Cut database latency by 65\% at peak traffic through indexing across PostgreSQL, MongoDB and Redis}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University College Dublin}{Dublin, Ireland}
+      {MSc Computer Science (AI \& Machine Learning) -- First Class Honours}{Sep 2025 -- Jun 2026}
+      \resumeItemListStart
+        \resumeItem{Degree conferred Jun 2026; GPA 3.62/4.0. Modules: Parallel Computing, Text Analytics, Optimisation, Monte Carlo Inference}
+      \resumeItemListEnd
+    \resumeSubheading
+      {SRM Easwari Engineering College}{Chennai, India}
+      {BTech Artificial Intelligence and Data Science -- First Class Honours}{Aug 2020 -- May 2024}
+      \resumeItemListStart
+        \resumeItem{Technical Lead, AI Department: led the technical side of the engineering symposium and coordinated student teams}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Jarvis} \textbar{} \emph{Python, MCP, self-hosted agent}}{personal AI assistant}
+          \resumeItemListStart
+            \resumeItem{Built a personal AI assistant, close to Meta's Muse, with access to my accounts and tools; it acts for me and reports back}
+            \resumeItem{Runs on my own server and works tasks end to end through MCP tools, from shipping code to research and bookings; I use it daily}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Finance Matrix} \textbar{} \emph{Python, PyTorch, Stable Baselines3, Gymnasium}}{portfolio allocation}
+          \resumeItemListStart
+            \resumeItem{Trained PPO and LSTM agents in a custom environment with transaction costs; they beat a mean-variance baseline}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Willow-MC} \textbar{} \emph{Python, Dagster, DuckDB, Monte Carlo}}{forecasting and betting models}
+          \resumeItemListStart
+            \resumeItem{Built Monte Carlo market-risk forecasts and a cricket win-probability simulator from state-transition models}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Mantis} \textbar{} \emph{Go, WebSocket, Redis}}{prediction market paper trading}
+          \resumeItemListStart
+            \resumeItem{Built real-time Polymarket paper trading in Go with WebSocket feeds and Redis Pub/Sub at sub-second latency}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{buan} \textbar{} \emph{Python, C++, NATS}}{algorithmic trading}
+          \resumeItemListStart
+            \resumeItem{Built an order execution node on the Groww SDK, driven by signals from a NATS broker}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Tachyon Space} \textbar{} \emph{Python, Neo4j, LangChain, multi-agent}}{\href{https://www.tachyonspace.us/}{tachyonspace.us}}
+          \resumeItemListStart
+            \resumeItem{Built Graph RAG on NASA biology data, with 6 agents that cross-check claims before answering}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{inferencePipeline} \textbar{} \emph{Python, llama.cpp, GGUF}}{Huawei Hackathon Dublin finalist}
+          \resumeItemListStart
+            \resumeItem{Cut CPU LLM latency from about 2 s to 0.9 s per question with quantisation and speculative decoding}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{BacktraceDB} \textbar{} \emph{Go, Apache Parquet}}{columnar database}
+          \resumeItemListStart
+            \resumeItem{Built a Go columnar database with Parquet storage, write-ahead log and crash recovery; 85\% test coverage}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{notiondbrs and CSV2Notion Neo} \textbar{} \emph{Rust, PyO3, Tokio, Python async}}{open source}
+          \resumeItemListStart
+            \resumeItem{Rust Notion client for Python (1,000 rows in 30 s); raised CSV2Notion Neo throughput by 85\%}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \normalsize{\item{
+     \textbf{Languages}{: Python, Ruby, Go, TypeScript, JavaScript, SQL, Rust, C++, C, Bash} \\
+     \textbf{Backend \& Web}{: Django, FastAPI, Ruby on Rails, React, Next.js, REST, WebSocket, RSpec} \\
+     \textbf{Data \& ML}{: pandas, scikit-learn, PyTorch, LightGBM, computer vision, Monte Carlo, dbt, Snowflake, Kafka} \\
+     \textbf{Databases}{: PostgreSQL, MySQL, MongoDB, Redis, Neo4j, SQLite} \\
+     \textbf{Cloud \& DevOps}{: AWS (SQS, S3, Lambda, EC2), Azure Data Factory, Docker, Kubernetes, GitHub Actions, Buildkite} \\
+     \textbf{AI}{: Claude Code, LLM agents, MCP, Graph RAG, LangChain, llama.cpp}
+    }}
+ \end{itemize}
+
+%-----------ACHIEVEMENTS-----------
+\section{Certifications and Achievements}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \normalsize{\item{
+     \textbf{Microsoft Azure Data Scientist Associate (DP-100)}: certified \\
+     \textbf{Performance Excellence Award}, Jman Group: for technical contributions and fast learning \\
+     \textbf{Huawei Hackathon Dublin} (Nov 2025): finalist with a CPU LLM inference pipeline \\
+     \textbf{Medium}: articles on software architecture and data systems, 10,000+ views
+    }}
+ \end{itemize}
+
+\vspace{2pt}
+\small Referees available on request.
+
+\end{document}
