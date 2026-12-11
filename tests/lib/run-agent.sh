@@ -156,6 +156,10 @@ if [[ -n "${JOB_AGENT_PKG:-}" ]]; then
   CLAUDE_ALLOWED_TOOLS+=(
     "Bash(bash $JOB_AGENT_PKG/bin/preflight.sh)"
     "Bash(bash $JOB_AGENT_PKG/check.sh *)"
+    "Bash(bash '$JOB_AGENT_PKG/check.sh' *)"
+    "Bash(bash '$JOB_AGENT_PKG'/check.sh *)"
+    "Bash(bash \"$JOB_AGENT_PKG/check.sh\" *)"
+    "Bash(bash \"$JOB_AGENT_PKG\"/check.sh *)"
   )
 fi
 
@@ -310,12 +314,25 @@ TERM_CREATED=1
 
 wait_for_ready
 
+record_turn_snapshot() {
+  local idx="$1"
+  if [[ -n "${RUN_AGENT_TURN_DIR:-}" ]]; then
+    node -e 'require("node:fs").mkdirSync(process.argv[1], { recursive: true })' "$RUN_AGENT_TURN_DIR"
+    node -e 'process.stdout.write(String(Date.now()) + "\n")' > "$RUN_AGENT_TURN_DIR/turn-${idx}.ts"
+    hc read --lines 800 "$TERM_NAME" > "$RUN_AGENT_TURN_DIR/turn-${idx}.txt" 2>/dev/null || true
+  fi
+}
+
 MAPPED_MESSAGE="$(map_message_for_agent "$AGENT" "$MESSAGE")"
 send_and_wait "$MAPPED_MESSAGE"
+record_turn_snapshot 0
 
 if [[ "${#FOLLOW_UPS[@]}" -gt 0 ]]; then
+  turn_idx=1
   for reply in "${FOLLOW_UPS[@]}"; do
     send_and_wait "$reply"
+    record_turn_snapshot "$turn_idx"
+    turn_idx=$((turn_idx + 1))
   done
 fi
 

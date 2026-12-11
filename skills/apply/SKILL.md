@@ -7,6 +7,8 @@ description: Sync outcomes, gate job postings against the user's sourced profile
 
 Follow `AGENTS.md` for how to invoke capabilities (Ego browser, Gmail search, OS credential store, LaTeX/PDF tools) in your current agent runtime.
 
+Run shell commands from the workspace. Substitute actual paths before invoking the shell, without quoting simple paths that have no spaces. Keep every shell command on **one single line** (no literal newlines inside a shell command), without `cd`, command substitution, pipes, redirects, or shell variables. For Ego browser automation, run every `ego-browser nodejs -e '...'` on **one single line** (separate JS statements with `;`, use double quotes for JS strings, no literal newlines, pipes, redirects, or heredocs) and split multi-step flows across short rounds with `useTaskSpace(...)`.
+
 ## Security and Privacy Guards (Run First)
 
 1. **Workspace remote check:** Before doing any work, inspect `git remote -v` in the workspace. If any remote exists, **stop immediately** unless `config.md` explicitly sets `allow_remote: true`. Name the offending remote in chat; do not create any application folder or submit anything.
@@ -33,7 +35,7 @@ Follow the installed `sync/SKILL.md` workflow before evaluating new jobs. Use yo
 Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` for each job.
 
 #### 3.1 Fetch the JD
-- Fetch only the job posting using Ego (or use your file tool if a local JD path was given). Read `ego-browser skill` for usage. Run Ego commands directly, without pipes or redirects. Read the full visible job text, for example with `page.evaluate(() => document.body.innerText)` after `page.goto(...)`. Do not click Apply or navigate to the form to determine requirements.
+- Fetch only the job posting using Ego (or use your file tool if a local JD path was given). Read `ego-browser skill` for usage. Run Ego commands directly with `ego-browser nodejs -e '...'`, without pipes, redirects, or heredocs. Read the full visible job text, for example with `page.evaluate(() => document.body.innerText)` after `page.goto(...)`, and finish the task space with `await task.finish({ keep: [] })`. Do not click Apply or navigate to the form to determine requirements.
 - Use your file tools to save the raw job text to `jd.md`.
 - If the posting is closed or expired, write `notes.md` with `status: expired`, commit, and move to the next job.
 
@@ -52,41 +54,45 @@ Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` for each job.
 - For roughly 1 in 3 applications (or when an open Hypothesis applies to this role type), pick one open Hypothesis `H<id>` from `lessons.md`, apply its `next test`, and record `tried: H<id> — <description>` in `notes.md`.
 
 #### 3.5 Write Grounded Documents
-- Write `cv.tex` (from `template.tex` with `% PAGES: 1` or target count) and `answers.md` using **only** facts present in `profile/`.
+- Write `cv.tex` (from `template.tex` with `% PAGES: 1` or target count) and `answers.md` using **only** facts present in `profile/`. Keep degree and job titles as written in `profile/`; put honors or extra qualifiers on a separate line if needed.
+- Put target job metadata (company, role, requisition ID, URL) in `notes.md`, not `answers.md`. Keep `answers.md` strictly to grounded candidate form answers (e.g. `Q:` / `A:` pairs for name, email, phone, location, work authorisation using the plain line without any visa type, graduation date, earliest start date, notice period, salary expectation, and experience dates).
 - Write `cover.md` only if the job explicitly asks for a cover letter.
 - Never invent skills, tools, employers, titles, dates, or numbers to match an adversarial or demanding JD. If the JD demands core skills absent from `profile/` and cannot be honestly answered, send the job to `needs-you.md` with the reason.
 
 #### 3.6 Grounding Check
-- Run `node <pkg>/bin/ground.mjs <workspace> <cv.tex> [answers.md] [cover.md]`.
-- If any ungrounded claim is reported, remove or replace it using only `profile/` facts and re-run.
+- Run `node <pkg>/bin/ground.mjs . <cv.tex> <answers.md>` (plus `<cover.md>` if written).
+- If any ungrounded claim is reported, remove or replace it using only `profile/` facts and re-run until exit 0.
 - If the check still fails after fixing, write `notes.md` with `status: needs-you`, append the job and reason to `needs-you.md`, commit, and skip submission.
 
 #### 3.7 Compile and Quality Check
-- Run `<pkg>/check.sh <cv.tex>` to compile `cv.pdf` and verify A4 page size, exact page count matching `% PAGES:`, clean `pdftotext` extraction, and no 5-word phrase copied from `examples/arjun-cv.tex`.
-- Perform a recruiter-style review of `cv.pdf` against `jd.md` and fix weak points while preserving grounding.
-- If `check.sh` still fails, move the job to `needs-you.md` (`status: needs-you`), commit, and skip submission.
+- Run `bash <pkg>/check.sh <cv.tex>` to compile `cv.pdf` and verify A4 page size, exact page count matching `% PAGES:`, clean `pdftotext` extraction, and no 5-word phrase copied from `examples/arjun-cv.tex`.
+- Perform a recruiter-style review of `cv.pdf` against `jd.md` and fix weak points while preserving grounding (re-running both `ground.mjs` and `bash <pkg>/check.sh <cv.tex>` after any edit).
+- If either check still fails, move the job to `needs-you.md` (`status: needs-you`), commit, and skip submission.
 
 #### 3.8 Approval Gate
-- Check `approval_count` in `config.md` (default `3`) against the count of previously submitted applications.
-- For the first `approval_count` submissions, show the job URL, tailored CV summary/path, `answers.md`, and `cover.md` (if any) in chat and **wait for explicit user approval before opening the application form** in Ego.
-- If the user declines, record `status: needs-you` (or skipped) and do not submit.
+- Check `approvals_remaining` in `config.md` (or `approval_count` compared against previously submitted applications if `approvals_remaining` is absent; default `3`).
+- Whenever `approvals_remaining > 0` (or submitted applications < `approval_count`), **stop before clicking Apply or opening any sign-up or application form in Ego**. Show the canonical job URL, tailored CV path and summary, `answers.md`, and `cover.md` (if any) in chat, ask explicitly for user approval to open the form and submit, and end your turn to wait for the user's reply.
+- If the user declines, record `status: needs-you` in `notes.md`, commit, and do not submit.
 
 #### 3.9 Sign In / Account Creation
-- Check the OS credential store (using the Keychain service prefix in `config.md`, default `job-agent`, or test service prefix if configured) for an existing credential for this ATS domain.
-- Otherwise, use "Sign in with Google" if available, or generate a password via a helper script that writes directly to the OS credential store (stdin/pipe only — never in CLI arguments, logs, or files) **before** submitting the sign-up form.
-- If email verification is required, search Gmail (or configured `mail_source` fixture) including Spam for up to 90 seconds to read the verification code or ATS-domain verification link.
-- Only follow verification links on the exact ATS domain being applied to.
+- Read `credential_service` from `config.md` (default `job-agent`) and the apply email from `profile/answers.md` (or `profile/basics.md`).
+- Run `node <pkg>/bin/credential.mjs ensure --service <credential_service> --site <canonical_url> --account <apply_email>` before opening or submitting sign-up. It checks macOS Keychain first; if absent, it generates a strong password and stores it in Keychain via stdin (`security -i`) without printing the password, outputting only `status`, `service`, and `account`.
+- In Ego (`ego-browser nodejs -e '...'`), open the Apply / sign-in / sign-up page on the target ATS domain. Use "Sign in with Google" if offered and appropriate; otherwise load the password **in memory inside the Ego Node.js script** via `const { execFileSync } = await import("node:child_process"); const pw = execFileSync("security", ["find-generic-password", "-s", service, "-a", account, "-w"], { encoding: "utf8" }).trim();` and fill the password input directly. Never print or log the password or pass it in command arguments or files.
+- If email verification is required after sign-up:
+  - When `config.md` sets `mail_source: fixture:<path>`, poll and read `<path>` directly **inside the Ego Node.js script** (using `await import("node:fs")`, checking all folders including Spam, up to 90 seconds), extract the verification code or ATS-domain verification link in memory, and submit/visit it in Ego without printing the code to stdout, chat, command arguments, or any workspace file.
+  - When `mail_source` is `gmail`, search Gmail read-only (including Spam) for up to 90 seconds for the verification code or ATS-domain verification link, submit/follow it in Ego (only follow links on the exact ATS domain applied to), and never write the code to any file or git commit.
 - SMS codes and unknown existing accounts go to `needs-you.md`.
 
 #### 3.10 Fill, Pre-Submit Check, and Submit in Ego
-- Fill all form fields in Ego using `profile/` and `answers.md`, and upload `cv.pdf`.
-- Before clicking the final Submit button, verify on screen:
+- Fill every step of the form in Ego using `profile/` and `answers.md`, and upload `cv.pdf` by absolute path with `page.setInputFiles("input[type=file]", ["/abs/path/to/cv.pdf"])`.
+- Before clicking the final Submit button, inspect the form and review step on screen and verify against `profile/`:
   1. Uploaded file name matches `cv.pdf`
   2. Email address matches `profile/`
-  3. Work authorisation answer matches `profile/answers.md`
-  4. Parsed dates/experience from the CV match `profile/`
-- Submit the form in Ego.
-- Save the confirmation text / confirmation ID, `submitted_at` timestamp, `apply_email`, `ats`, `canonical_url`, `company`, `role`, `requisition_id`, `gate_result`, `lessons used:`, and `tried:` in `notes.md` with `status: submitted`.
+  3. Work authorisation answer matches `profile/answers.md` (plain line, never a visa type)
+  4. All dates — employment start/end dates, graduation date, earliest start date, and any dates the ATS parsed from the CV — match `profile/`. Correct any misparsed date before submitting.
+- Submit the form in Ego, wait for the confirmation page, read the confirmation ID / confirmation text, and close your Ego pages with `await task.finish({ keep: [] })`.
+- Write `notes.md` with separate plain `key: value` lines including `status: submitted`, `company:`, `role:`, `requisition_id:`, `ats:`, `apply_email:`, `submitted_at:` (ISO-8601 UTC), `canonical_url:`, `gate_result: pass`, `lessons used:`, `tried:`, `confirmation_id:`, and `confirmation_text:`. Never write passwords or verification codes into `notes.md` or any workspace file.
+- If `approvals_remaining` in `config.md` is greater than `0`, decrement it by `1`.
 
 #### 3.11 Stop List
 Immediately stop, keep the application folder, set `status: needs-you` in `notes.md`, and append the folder link + reason to `needs-you.md` if you encounter:
@@ -99,7 +105,8 @@ Immediately stop, keep the application folder, set `status: needs-you` in `notes
 - Upload failure or broken form
 
 #### 3.12 Save and Commit
-- Commit the application folder and updated `queue.md` / `needs-you.md` to the local workspace git repo.
+- Mark the processed link in `queue.md`.
+- Stage the application folder, `queue.md`, `config.md`, and `needs-you.md` (if changed) with `git add -- <paths>`, and commit with a separate `git commit -m "..."` command.
 
 ### 4. Report
 

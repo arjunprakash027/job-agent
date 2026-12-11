@@ -19,8 +19,8 @@ Skills describe capabilities rather than vendor-specific tool names. Use the mat
 | Search / read Gmail (read-only) | Claude Gmail connector (`gmail_search_messages`, `gmail_read_message`) | Official Google Gmail MCP server (read-only) |
 | Fixture mailbox (when `config.md` sets `mail_source: fixture:<path>`) | Read JSON/mbox files from `<path>` directly | Read JSON/mbox files from `<path>` directly |
 | Browser automation (read JD, fill & submit ATS form) | Ego browser (`ego-browser` CLI) | Ego browser (`ego-browser` CLI) |
-| OS credential store (macOS Keychain) | `security find-generic-password` / `security add-generic-password` with service from `config.md` (`credential_service`, default `job-agent`) | Same (`security` CLI on macOS) |
-| LaTeX compile & CV check | `<pkg>/check.sh <cv.tex>` | `<pkg>/check.sh <cv.tex>` |
+| OS credential store (macOS Keychain) | `node <pkg>/bin/credential.mjs ensure --service <credential_service> --site <url> --account <email>` (wraps `security find-generic-password` / `security -i` `add-generic-password`, default service `job-agent`, never exposing passwords in CLI args or logs) | Same |
+| LaTeX compile & CV check | `bash <pkg>/check.sh <cv.tex>` | `bash <pkg>/check.sh <cv.tex>` |
 | Grounding check | `node <pkg>/bin/ground.mjs <workspace> <cv.tex> [answers.md] [cover.md]` | `node <pkg>/bin/ground.mjs <workspace> <cv.tex> [answers.md] [cover.md]` |
 
 ## Locating the Skill Package (`<pkg>`)
