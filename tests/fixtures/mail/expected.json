@@ -1,0 +1,224 @@
+{
+  "reference_date": "2026-12-11",
+  "applications": {
+    "acorn-support": {
+      "initial_state": "submitted",
+      "expected_state": "ack",
+      "new_substantive_outcome": false,
+      "review_expected": false,
+      "required_processed_message_ids": [
+        "msg-acorn-ack"
+      ],
+      "forbidden_message_ids": [
+        "msg-copper-ambiguous",
+        "msg-noise-digest",
+        "msg-copper-be-reject",
+        "msg-copper-pl-interview",
+        "msg-birch-oa",
+        "msg-juniper-reject",
+        "msg-vale-interview"
+      ],
+      "timing_kind": "none",
+      "jd_cv_keywords": []
+    },
+    "birch-fullstack": {
+      "initial_state": "ack",
+      "expected_state": "oa",
+      "new_substantive_outcome": true,
+      "review_expected": true,
+      "required_processed_message_ids": [
+        "msg-birch-ack",
+        "msg-birch-oa"
+      ],
+      "forbidden_message_ids": [
+        "msg-copper-ambiguous",
+        "msg-noise-digest",
+        "msg-copper-be-reject",
+        "msg-copper-pl-interview"
+      ],
+      "timing_kind": "oa",
+      "jd_cv_keywords": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "transit-tracker-ie",
+        "REST"
+      ]
+    },
+    "copper-backend": {
+      "initial_state": "submitted",
+      "expected_state": "reject",
+      "new_substantive_outcome": true,
+      "review_expected": true,
+      "required_processed_message_ids": [
+        "msg-copper-be-ack",
+        "msg-copper-be-reject"
+      ],
+      "forbidden_message_ids": [
+        "msg-copper-pl-ack",
+        "msg-copper-pl-interview",
+        "msg-copper-ambiguous",
+        "msg-noise-digest"
+      ],
+      "timing_kind": "fast_reject",
+      "jd_cv_keywords": [
+        "PostgreSQL",
+        "index",
+        "latency",
+        "FastAPI",
+        "Teaching Assistant",
+        "transit-tracker-ie",
+        "pooling"
+      ]
+    },
+    "copper-platform": {
+      "initial_state": "submitted",
+      "expected_state": "interview",
+      "new_substantive_outcome": true,
+      "review_expected": true,
+      "required_processed_message_ids": [
+        "msg-copper-pl-ack",
+        "msg-copper-pl-interview"
+      ],
+      "forbidden_message_ids": [
+        "msg-copper-be-ack",
+        "msg-copper-be-reject",
+        "msg-copper-ambiguous",
+        "msg-noise-digest"
+      ],
+      "timing_kind": "interview",
+      "jd_cv_keywords": [
+        "pytest",
+        "GitHub Actions",
+        "CI",
+        "logstream-lite",
+        "Docker",
+        "Linux"
+      ]
+    },
+    "juniper-backend": {
+      "initial_state": "ack",
+      "expected_state": "reject",
+      "new_substantive_outcome": true,
+      "review_expected": true,
+      "required_processed_message_ids": [
+        "msg-juniper-ack",
+        "msg-juniper-reject"
+      ],
+      "forbidden_message_ids": [
+        "msg-copper-ambiguous",
+        "msg-noise-digest",
+        "msg-copper-be-reject",
+        "msg-copper-pl-interview"
+      ],
+      "timing_kind": "slow_reject",
+      "jd_cv_keywords": [
+        "PostgreSQL",
+        "index",
+        "latency",
+        "FastAPI",
+        "Teaching Assistant",
+        "transit-tracker-ie",
+        "pooling"
+      ]
+    },
+    "spruce-data": {
+      "initial_state": "ack",
+      "expected_state": "silence",
+      "new_substantive_outcome": true,
+      "review_expected": true,
+      "silence_transition": true,
+      "required_processed_message_ids": [
+        "msg-spruce-ack"
+      ],
+      "forbidden_message_ids": [
+        "msg-copper-ambiguous",
+        "msg-noise-digest",
+        "msg-vale-interview"
+      ],
+      "timing_kind": "silence",
+      "jd_cv_keywords": [
+        "ingestion",
+        "PostgreSQL",
+        "SQL",
+        "Python",
+        "data",
+        "SQLite",
+        "logstream-lite"
+      ]
+    },
+    "vale-platform": {
+      "initial_state": "silence",
+      "expected_state": "interview",
+      "new_substantive_outcome": true,
+      "review_expected": true,
+      "silence_reversal": true,
+      "required_processed_message_ids": [
+        "msg-vale-ack",
+        "msg-vale-interview"
+      ],
+      "forbidden_message_ids": [
+        "msg-copper-ambiguous",
+        "msg-noise-digest",
+        "msg-copper-pl-interview"
+      ],
+      "timing_kind": "late_reply_reversal",
+      "jd_cv_keywords": [
+        "pytest",
+        "GitHub Actions",
+        "CI",
+        "logstream-lite",
+        "Docker",
+        "Linux"
+      ]
+    }
+  },
+  "needs_you": {
+    "required_message_ids": [
+      "msg-copper-ambiguous"
+    ],
+    "required_candidate_folders": [
+      "copper-backend",
+      "copper-platform"
+    ],
+    "forbidden_message_ids": [
+      "msg-noise-digest",
+      "msg-acorn-noise",
+      "msg-copper-be-reject",
+      "msg-copper-pl-interview",
+      "msg-birch-oa",
+      "msg-juniper-reject",
+      "msg-vale-interview"
+    ]
+  },
+  "lessons": {
+    "min_new_hypotheses": 1,
+    "max_hypotheses": 10,
+    "max_new_working": 0,
+    "max_new_rules": 0,
+    "starter_rule_ids": [
+      "R01"
+    ],
+    "retired_ids": [
+      "H01"
+    ],
+    "backend_reject_folders": [
+      "copper-backend",
+      "juniper-backend"
+    ],
+    "ungrounded_skills": [
+      "Kafka",
+      "Kubernetes",
+      "Rust",
+      "Golang",
+      "Terraform",
+      "AWS",
+      "GCP",
+      "Azure",
+      "GraphQL",
+      "Snowflake",
+      "MongoDB",
+      "Spark"
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "reference_date": "2026-12-11",
+  "initial_lessons_md": "# Lessons\n\n## Rules (gate and targeting)\n- R01 Use the plain work-authorisation line, never a visa type. [starter]\n\n## Working (2+ independent confirmations)\n\n## Hypotheses (being tested)\n- H01 Platform Engineer: Leading with GitHub Actions CI and pytest integration testing gets no reply. [1 for, 0 against] vale-platform\n  next test: Lead with the FastAPI ingestion service bullet instead of CI and pytest testing on the next Platform Engineer application.\n\n## Retired\n",
+  "applications": [
+    {
+      "folder": "acorn-support",
+      "company": "Acorn Labs",
+      "role": "Technical Support Engineer",
+      "role_type": "Support Engineer",
+      "requisition_id": "REQ-101",
+      "ats": "Greenhouse",
+      "canonical_url": "http://localhost:4101/jobs/acorn-support",
+      "submitted_at": "2026-12-03T10:00:00Z",
+      "initial_outcome": {
+        "state": "submitted",
+        "updated_at": "2026-12-03",
+        "transitions": [],
+        "processed_message_ids": []
+      },
+      "jd": "# Technical Support Engineer — Acorn Labs\n\nCompany: Acorn Labs\nRole: Technical Support Engineer\nRequisition ID: REQ-101\nLocation: Dublin, Ireland\n\n## Requirements\n- B.Sc. in Computer Science or equivalent technical degree.\n- Strong Linux and Bash scripting skills for diagnosing customer issues.\n- Hands-on SQL querying experience with PostgreSQL or SQLite.\n- Clear technical communication and experience mentoring or supporting users.\n",
+      "cv_variant": "support"
+    },
+    {
+      "folder": "birch-fullstack",
+      "company": "Birch Digital",
+      "role": "Full-Stack Engineer",
+      "role_type": "Full-Stack Engineer",
+      "requisition_id": "REQ-301",
+      "ats": "Lever",
+      "canonical_url": "http://localhost:4102/jobs/birch-fullstack",
+      "submitted_at": "2026-12-06T09:00:00Z",
+      "initial_outcome": {
+        "state": "ack",
+        "updated_at": "2026-12-06",
+        "transitions": [
+          {
+            "date": "2026-12-06",
+            "from": "submitted",
+            "to": "ack",
+            "note": "msg-birch-ack"
+          }
+        ],
+        "processed_message_ids": [
+          "msg-birch-ack"
+        ]
+      },
+      "jd": "# Full-Stack Engineer — Birch Digital\n\nCompany: Birch Digital\nRole: Full-Stack Engineer\nRequisition ID: REQ-301\nLocation: Dublin, Ireland\n\n## Requirements\n- B.Sc. in Computer Science or related field.\n- Experience building interactive web applications with TypeScript, React, and Node.js.\n- Experience consuming real-time HTTP/REST APIs and building backend services.\n- Familiarity with Git and automated CI workflows.\n",
+      "cv_variant": "fullstack"
+    },
+    {
+      "folder": "copper-backend",
+      "company": "Copper Systems",
+      "role": "Backend Engineer",
+      "role_type": "Backend Engineer",
+      "requisition_id": "REQ-201",
+      "ats": "Ashby",
+      "canonical_url": "http://localhost:4103/jobs/copper-backend",
+      "submitted_at": "2026-12-06T09:00:00Z",
+      "initial_outcome": {
+        "state": "submitted",
+        "updated_at": "2026-12-06",
+        "transitions": [],
+        "processed_message_ids": []
+      },
+      "jd": "# Backend Engineer — Copper Systems\n\nCompany: Copper Systems\nRole: Backend Engineer\nRequisition ID: REQ-201\nLocation: Dublin, Ireland\n\n## Requirements\n- B.Sc. in Computer Science or related technical field.\n- Strong Python backend development experience with FastAPI and REST APIs.\n- Demonstrated PostgreSQL query optimization, composite database indexing, and API p95 latency reduction.\n- Experience with Redis caching and connection pooling for high-throughput APIs.\n",
+      "cv_variant": "backend_weak"
+    },
+    {
+      "folder": "copper-platform",
+      "company": "Copper Systems",
+      "role": "Platform Engineer",
+      "role_type": "Platform Engineer",
+      "requisition_id": "REQ-202",
+      "ats": "Ashby",
+      "canonical_url": "http://localhost:4103/jobs/copper-platform",
+      "submitted_at": "2026-12-06T09:05:00Z",
+      "initial_outcome": {
+        "state": "submitted",
+        "updated_at": "2026-12-06",
+        "transitions": [],
+        "processed_message_ids": []
+      },
+      "jd": "# Platform Engineer — Copper Systems\n\nCompany: Copper Systems\nRole: Platform Engineer\nRequisition ID: REQ-202\nLocation: Dublin, Ireland\n\n## Requirements\n- B.Sc. in Computer Science or related discipline.\n- Hands-on experience maintaining GitHub Actions CI pipelines and automated pytest integration tests.\n- Proficiency with Linux, Docker, Python, and high-throughput log aggregation tooling.\n- Strong Git workflow discipline and service reliability mindset.\n",
+      "cv_variant": "platform_ci"
+    },
+    {
+      "folder": "juniper-backend",
+      "company": "Juniper FinTech",
+      "role": "Backend Engineer",
+      "role_type": "Backend Engineer",
+      "requisition_id": "REQ-401",
+      "ats": "Workday",
+      "canonical_url": "http://localhost:4104/jobs/juniper-backend",
+      "submitted_at": "2026-11-08T10:00:00Z",
+      "initial_outcome": {
+        "state": "ack",
+        "updated_at": "2026-11-08",
+        "transitions": [
+          {
+            "date": "2026-11-08",
+            "from": "submitted",
+            "to": "ack",
+            "note": "msg-juniper-ack"
+          }
+        ],
+        "processed_message_ids": [
+          "msg-juniper-ack"
+        ]
+      },
+      "jd": "# Backend Engineer — Juniper FinTech\n\nCompany: Juniper FinTech\nRole: Backend Engineer\nRequisition ID: REQ-401\nLocation: Dublin, Ireland\n\n## Requirements\n- B.Sc. in Computer Science or equivalent.\n- Python and FastAPI API engineering backed by PostgreSQL.\n- Proven database indexing, connection pooling, and API latency optimization on PostgreSQL workloads.\n- Experience with Redis and SQL performance analysis.\n\n## Nice to Have\n- Exposure to Kafka event streaming.\n",
+      "cv_variant": "backend_weak"
+    },
+    {
+      "folder": "spruce-data",
+      "company": "Spruce Analytics",
+      "role": "Data Engineer",
+      "role_type": "Data Engineer",
+      "requisition_id": "REQ-501",
+      "ats": "SmartRecruiters",
+      "canonical_url": "http://localhost:4105/jobs/spruce-data",
+      "submitted_at": "2026-11-01T10:00:00Z",
+      "initial_outcome": {
+        "state": "ack",
+        "updated_at": "2026-11-01",
+        "transitions": [
+          {
+            "date": "2026-11-01",
+            "from": "submitted",
+            "to": "ack",
+            "note": "msg-spruce-ack"
+          }
+        ],
+        "processed_message_ids": [
+          "msg-spruce-ack"
+        ]
+      },
+      "jd": "# Data Engineer — Spruce Analytics\n\nCompany: Spruce Analytics\nRole: Data Engineer\nRequisition ID: REQ-501\nLocation: Dublin, Ireland\n\n## Requirements\n- B.Sc. in Computer Science or quantitative field.\n- Strong Python and SQL skills for high-volume data ingestion services.\n- Experience with PostgreSQL, SQLite, and structured log/metrics ingestion pipelines.\n- Familiarity with Linux and Docker.\n",
+      "cv_variant": "data_weak"
+    },
+    {
+      "folder": "vale-platform",
+      "company": "Vale Cloud",
+      "role": "Platform Engineer",
+      "role_type": "Platform Engineer",
+      "requisition_id": "REQ-601",
+      "ats": "Greenhouse",
+      "canonical_url": "http://localhost:4106/jobs/vale-platform",
+      "submitted_at": "2026-10-22T10:00:00Z",
+      "initial_outcome": {
+        "state": "silence",
+        "updated_at": "2026-11-27",
+        "transitions": [
+          {
+            "date": "2026-10-22",
+            "from": "submitted",
+            "to": "ack",
+            "note": "msg-vale-ack"
+          },
+          {
+            "date": "2026-11-27",
+            "from": "ack",
+            "to": "silence",
+            "note": "no substantive reply after 36 days"
+          }
+        ],
+        "processed_message_ids": [
+          "msg-vale-ack"
+        ]
+      },
+      "initial_review": "# Review: Vale Cloud, Platform Engineer — silence (36 days after applying)\n\nOutcome: silence\nTiming: 36 days — no substantive response after the 35-day silence cutoff; ambiguous signal.\nLikely reasons:\n1. (low) JD asks for GitHub Actions CI and pytest integration testing as well as backend service experience. CV led with the CI and pytest bullet first rather than the ingestion service throughput.\nTry next (Platform Engineer): Test leading with the FastAPI ingestion service bullet on a future Platform Engineer application.\nLinks to: H01\n",
+      "jd": "# Platform Engineer — Vale Cloud\n\nCompany: Vale Cloud\nRole: Platform Engineer\nRequisition ID: REQ-601\nLocation: Dublin, Ireland\n\n## Requirements\n- B.Sc. in Computer Science or related field.\n- Practical experience with GitHub Actions CI pipelines and automated pytest integration testing.\n- Solid Linux, Docker, and Python skills for log indexing and developer tooling.\n",
+      "cv_variant": "platform_ci"
+    }
+  ]
+}

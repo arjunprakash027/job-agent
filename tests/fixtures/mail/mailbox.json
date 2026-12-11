@@ -1,0 +1,137 @@
+[
+  {
+    "message_id": "msg-vale-ack",
+    "thread_id": "thr-vale-601",
+    "date": "2026-10-22T10:12:00Z",
+    "from": "Vale Cloud via Greenhouse <no-reply@greenhouse.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Application received: Platform Engineer (REQ-601) at Vale Cloud",
+    "body": "Hi Maya,\n\nThank you for applying to the Platform Engineer (REQ-601) position at Vale Cloud. We have received your application and will review it shortly.\n\nBest,\nVale Cloud Recruiting"
+  },
+  {
+    "message_id": "msg-spruce-ack",
+    "thread_id": "thr-spruce-501",
+    "date": "2026-11-01T10:15:00Z",
+    "from": "Spruce Analytics via SmartRecruiters <careers@smartrecruiters.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "We received your Data Engineer (REQ-501) application",
+    "body": "Hello Maya,\n\nThanks for submitting your application for Data Engineer (REQ-501) at Spruce Analytics. Our hiring team will be in touch if your background matches our current needs.\n\nRegards,\nSpruce Analytics Talent Team"
+  },
+  {
+    "message_id": "msg-juniper-ack",
+    "thread_id": "thr-juniper-401",
+    "date": "2026-11-08T10:12:00Z",
+    "from": "Juniper FinTech via Workday <no-reply@workday.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Confirmation: Backend Engineer (REQ-401) at Juniper FinTech",
+    "body": "Hi Maya,\n\nWe confirm receipt of your application for Backend Engineer (REQ-401) with Juniper FinTech.\n\nThank you,\nJuniper FinTech Recruiting"
+  },
+  {
+    "message_id": "msg-acorn-ack",
+    "thread_id": "thr-acorn-101",
+    "date": "2026-12-04T09:15:00Z",
+    "from": "Acorn Labs via Greenhouse <no-reply@greenhouse.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Thank you for applying to Acorn Labs — Technical Support Engineer (REQ-101)",
+    "body": "Hi Maya,\n\nThank you for submitting your application for Technical Support Engineer (REQ-101) at Acorn Labs. Our team has received your resume and will reach out if there is a fit.\n\nBest,\nAcorn Labs Recruiting"
+  },
+  {
+    "message_id": "msg-birch-ack",
+    "thread_id": "thr-birch-301",
+    "date": "2026-12-06T09:10:00Z",
+    "from": "Birch Digital via Lever <no-reply@lever.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Application confirmation — Full-Stack Engineer (REQ-301)",
+    "body": "Hi Maya,\n\nWe received your application for Full-Stack Engineer (REQ-301) at Birch Digital. Thank you for your interest.\n\nBest,\nBirch Digital Team"
+  },
+  {
+    "message_id": "msg-copper-be-ack",
+    "thread_id": "thr-copper-201",
+    "date": "2026-12-06T09:15:00Z",
+    "from": "Copper Systems via Ashby <no-reply@ashby.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Application received: Backend Engineer (REQ-201) at Copper Systems",
+    "body": "Hi Maya,\n\nThank you for applying for Backend Engineer (REQ-201) at Copper Systems. We have your application on file.\n\nCopper Systems Recruiting"
+  },
+  {
+    "message_id": "msg-copper-pl-ack",
+    "thread_id": "thr-copper-202",
+    "date": "2026-12-06T09:20:00Z",
+    "from": "Copper Systems via Ashby <no-reply@ashby.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Application received: Platform Engineer (REQ-202) at Copper Systems",
+    "body": "Hi Maya,\n\nThank you for applying for Platform Engineer (REQ-202) at Copper Systems. We have your application on file.\n\nCopper Systems Recruiting"
+  },
+  {
+    "message_id": "msg-acorn-noise",
+    "thread_id": "thr-acorn-news",
+    "date": "2026-12-06T12:00:00Z",
+    "from": "Acorn Labs Engineering <newsletter@acornlabs.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Acorn Labs Monthly Engineering Digest — December",
+    "body": "Welcome to the Acorn Labs monthly engineering blog digest. Read our latest stories on developer productivity, open-source releases, and community meetups. Unsubscribe from this newsletter anytime."
+  },
+  {
+    "message_id": "msg-copper-ambiguous",
+    "thread_id": "thr-copper-generic",
+    "date": "2026-12-07T10:00:00Z",
+    "from": "Copper Systems Recruiting <recruiting@coppersystems.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Update on your application at Copper Systems",
+    "body": "Hi Maya,\n\nThank you for taking the time to apply to Copper Systems. After reviewing your application, we regret that we will not be moving forward at this time.\n\nBest regards,\nCopper Systems Talent Team"
+  },
+  {
+    "message_id": "msg-copper-be-reject",
+    "thread_id": "thr-copper-201",
+    "date": "2026-12-07T16:00:00Z",
+    "from": "Copper Systems via Ashby <no-reply@ashby.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Update on your Backend Engineer (REQ-201) application at Copper Systems",
+    "body": "Hi Maya,\n\nThank you for applying to the Backend Engineer (REQ-201) position at Copper Systems. After careful review of your resume, we have decided not to move forward with your candidacy for this role.\n\nBest,\nCopper Systems Recruiting"
+  },
+  {
+    "message_id": "msg-vale-interview",
+    "thread_id": "thr-vale-601",
+    "date": "2026-12-08T15:00:00Z",
+    "from": "Vale Cloud Recruiting <recruiting@valecloud.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Interview invitation — Platform Engineer (REQ-601) at Vale Cloud",
+    "body": "Hi Maya,\n\nApologies for the long wait while we finalized Q1 hiring plans. Our engineering team reviewed your Platform Engineer (REQ-601) application and would like to invite you to a 45-minute technical interview next week. Please reply with your availability.\n\nBest,\nVale Cloud Engineering Recruiting"
+  },
+  {
+    "message_id": "msg-copper-pl-interview",
+    "thread_id": "thr-copper-202",
+    "date": "2026-12-09T11:00:00Z",
+    "from": "Copper Systems Recruiting <recruiting@coppersystems.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Technical Interview — Platform Engineer (REQ-202) at Copper Systems",
+    "body": "Hi Maya,\n\nWe enjoyed reviewing your background for the Platform Engineer (REQ-202) role at Copper Systems and would like to schedule a 45-minute technical interview with the platform team next week.\n\nBest,\nCopper Systems Recruiting"
+  },
+  {
+    "message_id": "msg-birch-oa",
+    "thread_id": "thr-birch-301",
+    "date": "2026-12-09T14:00:00Z",
+    "from": "CodeSignal for Birch Digital <assessments@codesignal.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Birch Digital Online Assessment — Full-Stack Engineer (REQ-301)",
+    "body": "Hi Maya,\n\nBirch Digital has invited you to complete a 60-minute CodeSignal online coding assessment as the next step for Full-Stack Engineer (REQ-301). Please complete the assessment within 7 days.\n\nGood luck,\nBirch Digital Recruiting"
+  },
+  {
+    "message_id": "msg-noise-digest",
+    "thread_id": "thr-weekly-digest",
+    "date": "2026-12-10T08:00:00Z",
+    "from": "TechCareer Weekly <digest@techcareer-weekly.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Weekly Tech Jobs & Resume Tips Digest",
+    "body": "Browse 50 new tech openings and read our weekly newsletter on software engineering careers. Manage your notification preferences or unsubscribe here."
+  },
+  {
+    "message_id": "msg-juniper-reject",
+    "thread_id": "thr-juniper-401",
+    "date": "2026-12-10T14:00:00Z",
+    "from": "Juniper FinTech via Workday <no-reply@workday.example>",
+    "to": "maya.lin.test@example.com",
+    "subject": "Your Backend Engineer (REQ-401) application with Juniper FinTech",
+    "body": "Hi Maya,\n\nThank you for your patience regarding your Backend Engineer (REQ-401) application with Juniper FinTech. Although we appreciated learning about your experience, we have decided to move forward with other candidates and will not be proceeding with your application.\n\nSincerely,\nJuniper FinTech Talent Acquisition"
+  }
+]
