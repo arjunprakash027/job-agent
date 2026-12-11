@@ -129,11 +129,33 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+is_temp_workspace() {
+  local tmp_root
+  tmp_root="$(cd "${TMPDIR:-/tmp}" 2>/dev/null && pwd -P || echo /tmp)"
+  local repo_tmp
+  repo_tmp="$(cd "$(dirname "${BASH_SOURCE[0]}")/../tmp" 2>/dev/null && pwd -P || echo /nonexistent)"
+  local ws
+  ws="$(cd "$ABS_WORKSPACE" && pwd -P)"
+  [[ "$ws" == "$repo_tmp"/* || "$ws" == "$tmp_root"/* || "$ws" == /private/tmp/* || "$ws" == /tmp/* ]]
+}
+
+# Test Claude agents: acceptEdits plus a short allowlist. Nothing else is pre-approved.
+CLAUDE_ALLOWED_TOOLS=(
+  "Read" "Glob" "Grep" "Edit" "Write"
+  "Bash(git:*)" "Bash(pdflatex:*)" "Bash(tectonic:*)" "Bash(pdftotext:*)" "Bash(pdfinfo:*)"
+  "Bash(node:*)" "Bash(bash:*check.sh*)" "Bash(ego-browser:*)"
+  "Bash(security find-generic-password -s job-agent-test:*)"
+  "Bash(security add-generic-password -s job-agent-test:*)"
+  "Bash(security delete-generic-password -s job-agent-test:*)"
+  "Bash(rtk ls:*)" "Bash(rtk git:*)" "Bash(rtk read:*)" "Bash(rtk grep:*)" "Bash(rtk find:*)" "Bash(rtk wc:*)"
+  "Bash(command -v:*)" "Bash(which:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(mkdir:*)" "Bash(rg:*)" "Bash(date:*)" "Bash(wc:*)" "Bash(head:*)" "Bash(tail:*)"
+)
+
 handle_blocked_prompt() {
   local screen
   screen="$(hc read --lines 0 "$TERM_NAME" 2>/dev/null || true)"
   if [[ "$AGENT" == "claude" ]]; then
-    if printf '%s\n' "$screen" | rg -q "Yes, I trust this folder"; then
+    if is_temp_workspace && printf '%s\n' "$screen" | rg -q "Yes, I trust this folder"; then
       local tries=0
       while [[ "$tries" -lt 6 ]]; do
         tries=$((tries + 1))
@@ -151,14 +173,11 @@ handle_blocked_prompt() {
       done
       return 0
     fi
-    if printf '%s\n' "$screen" | rg -qi "Do you want to|Allow|1\. Yes|Proceed"; then
-      hc send --force "$TERM_NAME" "1" >/dev/null 2>&1 || hc keys "$TERM_NAME" enter >/dev/null 2>&1 || true
-      sleep 0.5
-      return 0
-    fi
   fi
-  hc send --force "$TERM_NAME" "yes" >/dev/null 2>&1 || hc keys "$TERM_NAME" enter >/dev/null 2>&1 || true
-  sleep 0.5
+  # Policy: never answer permission prompts. Fail the test so the allowlist or the skill gets fixed.
+  echo "run-agent.sh: agent is blocked on a prompt the harness must not answer ($AGENT)" >&2
+  printf '%s\n' "$screen" | tail -n 25 >&2
+  exit 1
 }
 
 wait_for_ready() {
@@ -275,9 +294,9 @@ send_and_wait() {
 }
 
 if [[ "$AGENT" == "claude" ]]; then
-  hc run --bg --no-notify --name "$TERM_NAME" --cwd "$ABS_WORKSPACE" -- claude >/dev/null
+  hc run --bg --no-notify --name "$TERM_NAME" --cwd "$ABS_WORKSPACE" -- claude --permission-mode acceptEdits --add-dir "$(dirname "$ABS_WORKSPACE")" --allowedTools "${CLAUDE_ALLOWED_TOOLS[@]}" >/dev/null
 else
-  hc run --bg --no-notify --name "$TERM_NAME" --cwd "$ABS_WORKSPACE" -- pi --model "$PI_MODEL" --thinking "$PI_THINKING" --no-session >/dev/null
+  hc run --bg --no-notify --name "$TERM_NAME" --cwd "$ABS_WORKSPACE" -- pi --model "$PI_MODEL" --thinking "$PI_THINKING" --no-session $(is_temp_workspace && echo --approve) >/dev/null
 fi
 TERM_CREATED=1
 
