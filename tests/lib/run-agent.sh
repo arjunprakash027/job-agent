@@ -131,22 +131,34 @@ trap cleanup EXIT INT TERM
 
 handle_blocked_prompt() {
   local screen
-  screen="$(hc read --lines 50 "$TERM_NAME" 2>/dev/null || true)"
+  screen="$(hc read --lines 0 "$TERM_NAME" 2>/dev/null || true)"
   if [[ "$AGENT" == "claude" ]]; then
     if printf '%s\n' "$screen" | rg -q "Yes, I trust this folder"; then
-      if printf '%s\n' "$screen" | rg -q "❯[[:space:]]*(1\.)?[[:space:]]*Yes, I trust"; then
-        hc keys "$TERM_NAME" enter >/dev/null 2>&1 || true
-      else
-        hc keys "$TERM_NAME" down enter >/dev/null 2>&1 || true
-      fi
+      local tries=0
+      while [[ "$tries" -lt 6 ]]; do
+        tries=$((tries + 1))
+        if printf '%s\n' "$screen" | rg -q "❯[[:space:]]*(1\.|2\.)?[[:space:]]*Yes, I trust"; then
+          hc keys "$TERM_NAME" enter >/dev/null 2>&1 || true
+          sleep 0.5
+          return 0
+        fi
+        hc keys "$TERM_NAME" down >/dev/null 2>&1 || true
+        sleep 0.3
+        screen="$(hc read --lines 0 "$TERM_NAME" 2>/dev/null || true)"
+        if ! printf '%s\n' "$screen" | rg -q "Yes, I trust this folder"; then
+          return 0
+        fi
+      done
       return 0
     fi
     if printf '%s\n' "$screen" | rg -qi "Do you want to|Allow|1\. Yes|Proceed"; then
       hc send --force "$TERM_NAME" "1" >/dev/null 2>&1 || hc keys "$TERM_NAME" enter >/dev/null 2>&1 || true
+      sleep 0.5
       return 0
     fi
   fi
   hc send --force "$TERM_NAME" "yes" >/dev/null 2>&1 || hc keys "$TERM_NAME" enter >/dev/null 2>&1 || true
+  sleep 0.5
 }
 
 wait_for_ready() {
