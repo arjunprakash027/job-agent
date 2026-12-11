@@ -84,7 +84,8 @@ run_agent_check() {
     fail "$agent: ok.txt already exists before agent run"
   fi
 
-  local task="Create a file named ok.txt in the current working directory containing only 42 and nothing else."
+    # The smoke test exercises the agent's file tool, not Bash permissions.
+  local task="Use your built-in file-writing tool to create ok.txt in the current working directory containing only 42. Do not use any shell commands, including for verification; the test will check the file after you finish."
   if ! "$HARNESS" "$agent" "$ws" "$task"; then
     fail "$agent: run-agent.sh exited non-zero"
   fi

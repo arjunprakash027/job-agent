@@ -60,6 +60,8 @@ Check that the local environment has:
 5. Ego browser (`ego-browser`)
 6. Gmail read-only access for the apply email (or configured `mail_source` in `config.md`). If running outside Claude Code and Gmail is not configured, guide the user to set up the official Google Gmail MCP server.
 
+Run the package script as one command: `bash <package>/bin/preflight.sh` (the package is the folder that holds this skill's `check.sh`; in tests it is `$JOB_AGENT_PKG`). It prints `ok <tool>` or `missing <tool>` for items 1–5. Do not write your own shell loops for this. Check item 6 through your agent's Gmail tool or `config.md`.
+
 Report any missing prerequisite clearly.
 
 ### 5. Initialize the Private Workspace

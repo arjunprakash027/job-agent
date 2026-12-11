@@ -139,7 +139,7 @@ is_temp_workspace() {
   [[ "$ws" == "$repo_tmp"/* || "$ws" == "$tmp_root"/* || "$ws" == /private/tmp/* || "$ws" == /tmp/* ]]
 }
 
-# Test Claude agents: acceptEdits plus a short allowlist. Nothing else is pre-approved.
+# Test Claude agents: dontAsk plus a short allowlist (Edit/Write included). Anything else is denied without a prompt.
 CLAUDE_ALLOWED_TOOLS=(
   "Read" "Glob" "Grep" "Edit" "Write"
   "Bash(git:*)" "Bash(pdflatex:*)" "Bash(tectonic:*)" "Bash(pdftotext:*)" "Bash(pdfinfo:*)"
@@ -148,7 +148,7 @@ CLAUDE_ALLOWED_TOOLS=(
   "Bash(security add-generic-password -s job-agent-test:*)"
   "Bash(security delete-generic-password -s job-agent-test:*)"
   "Bash(rtk ls:*)" "Bash(rtk git:*)" "Bash(rtk read:*)" "Bash(rtk grep:*)" "Bash(rtk find:*)" "Bash(rtk wc:*)"
-  "Bash(command -v:*)" "Bash(which:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(mkdir:*)" "Bash(rg:*)" "Bash(date:*)" "Bash(wc:*)" "Bash(head:*)" "Bash(tail:*)"
+  "Bash(bash:*preflight.sh*)" "Bash(command -v:*)" "Bash(which:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(mkdir:*)" "Bash(rg:*)" "Bash(date:*)" "Bash(wc:*)" "Bash(head:*)" "Bash(sed -n:*)" "Bash(tail:*)"
 )
 
 handle_blocked_prompt() {
@@ -294,7 +294,7 @@ send_and_wait() {
 }
 
 if [[ "$AGENT" == "claude" ]]; then
-  hc run --bg --no-notify --name "$TERM_NAME" --cwd "$ABS_WORKSPACE" -- claude --permission-mode acceptEdits --add-dir "$(dirname "$ABS_WORKSPACE")" --allowedTools "${CLAUDE_ALLOWED_TOOLS[@]}" >/dev/null
+  hc run --bg --no-notify --name "$TERM_NAME" --cwd "$ABS_WORKSPACE" -- claude --permission-mode dontAsk --add-dir "$(dirname "$ABS_WORKSPACE")" --allowedTools "${CLAUDE_ALLOWED_TOOLS[@]}" >/dev/null
 else
   hc run --bg --no-notify --name "$TERM_NAME" --cwd "$ABS_WORKSPACE" -- pi --model "$PI_MODEL" --thinking "$PI_THINKING" --no-session $(is_temp_workspace && echo --approve) >/dev/null
 fi

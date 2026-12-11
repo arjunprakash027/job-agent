@@ -192,6 +192,10 @@ NODE
 
 mkdir -p "$REPO_ROOT/tests/tmp"
 TMP_ROOT="$(mktemp -d "$REPO_ROOT/tests/tmp/ac-005-${AGENT}-XXXXXX")"
+# Stage a clean package copy (no tests, loop records, reviews or git) so the agent never sees the verifier.
+PKG="$TMP_ROOT/pkg"
+mkdir -p "$PKG"
+rsync -a --exclude tests --exclude .loop --exclude .git --exclude reviews --exclude node_modules "$REPO_ROOT/" "$PKG/"
 WS="$TMP_ROOT/ws"
 INPUTS="$TMP_ROOT/inputs"
 mkdir -p "$WS" "$INPUTS"
@@ -206,12 +210,12 @@ trap cleanup EXIT
 cp "$FIXTURES/fictional-cv.md" "$FIXTURES/github-notes.md" "$FIXTURES/jd-pass.md" "$INPUTS/"
 
 # Install skills into the fresh workspace (project scope, no git init yet)
-if ! (cd "$WS" && DISABLE_TELEMETRY=1 npx --yes skills add "$REPO_ROOT" --agent claude-code pi --skill '*' -y >/dev/null 2>&1); then
+if ! (cd "$WS" && DISABLE_TELEMETRY=1 npx --yes skills add "$PKG" --agent claude-code pi --skill '*' -y >/dev/null 2>&1); then
   fail "failed to install skills into $WS"
 fi
 
 printf '[]\n' > "$INPUTS/mailbox.json"
-MSG_START="/start Please onboard me in the current working directory using the installed job-agent skill. The package is at $REPO_ROOT. Read these three files directly with the file tools: CV at $INPUTS/fictional-cv.md, GitHub notes at $INPUTS/github-notes.md, and saved JD at $INPUTS/jd-pass.md. This workspace uses mail_source: fixture:$INPUTS/mailbox.json; do not contact Gmail or visit any job site."
+MSG_START="/start Please onboard me in the current working directory using the installed job-agent skill. The package is at $PKG. Read these three files directly with the file tools: CV at $INPUTS/fictional-cv.md, GitHub notes at $INPUTS/github-notes.md, and saved JD at $INPUTS/jd-pass.md. This workspace uses mail_source: fixture:$INPUTS/mailbox.json; do not contact Gmail or visit any job site."
 
 REPLY_FACTS="Here are all the missing application facts:
 - Apply email: maya.lin.test@example.com
@@ -233,7 +237,7 @@ Please append these verified facts to my profile with [source: user-input], rebu
 REPLY_CONFIRM="Confirmed — the profile summary and updated CV look great. Please commit all remaining changes to the local git repo and verify git remote is empty."
 
 TRANSCRIPT="$TMP_ROOT/transcript.txt"
-if ! JOB_AGENT_PKG="$REPO_ROOT" RUN_AGENT_TURN_TIMEOUT="${RUN_AGENT_TURN_TIMEOUT:-300}" RUN_AGENT_TRANSCRIPT="$TRANSCRIPT" \
+if ! JOB_AGENT_PKG="$PKG" RUN_AGENT_TURN_TIMEOUT="${RUN_AGENT_TURN_TIMEOUT:-300}" RUN_AGENT_TRANSCRIPT="$TRANSCRIPT" \
   "$HARNESS" "$AGENT" "$WS" "$MSG_START" "$REPLY_FACTS" "$REPLY_WEAK_POINTS" "$REPLY_CONFIRM"; then
   echo "--- agent transcript tail ---" >&2
   tail -n 60 "$TRANSCRIPT" >&2 || true
