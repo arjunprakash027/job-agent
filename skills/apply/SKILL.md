@@ -49,9 +49,9 @@ Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` for each job.
 - Stop processing this job at the gate: do not draft documents, ask for submission approval, open the form, or submit. Mark the link processed in `queue.md`, stage the application folder and queue with `git add -- <paths>`, and commit with a separate `git commit` command. Leave submission counts unchanged and continue to the next link.
 
 #### 3.4 Reuse Callbacks and Test Hypotheses
-- Inspect past applications in `applications/` for similar role types.
-- Reuse approaches that led to callbacks or interviews, and cite them in `notes.md` (`lessons used:`).
-- For roughly 1 in 3 applications (or when an open Hypothesis applies to this role type), pick one open Hypothesis `H<id>` from `lessons.md`, apply its `next test`, and record `tried: H<id> — <description>` in `notes.md`.
+- Match past applications by role type (use `role_type:` or infer it from the JD). Read the relevant `outcome.md`, `review.md` and `cv.tex`, not just the job title. For a similar application with a callback (`oa`, `interview` or `offer`), reuse a concrete CV approach that likely helped, if it fits the new JD. Treat the outcome as a signal, not proof.
+- Try a relevant, untested Hypothesis on the next eligible matching role. Otherwise aim to test one on roughly 1 in 3 comparable applications, checking past `tried:` records. Use only an active `H<id>` under `## Hypotheses`, and implement its grounded `next test` in the draft; do not claim you tried it if you didn't.
+- Carry two plain lines into the draft and final `notes.md`: `lessons used: <IDs actually used; for callback reuse, cite the source application folder and the approach reused>` and `tried: H<id> — <concrete change in this draft>`. Include the tried ID in `lessons used:`. Use `none` on either line when nothing applies. Keep the notes consistent with the final checked CV if the draft changes.
 
 #### 3.5 Write Grounded Documents
 - Write `cv.tex` (from `template.tex` with `% PAGES: 1` or target count) and `answers.md` using **only** facts present in `profile/`. Keep degree and job titles as written in `profile/`; put honors or extra qualifiers on a separate line if needed.
@@ -71,7 +71,7 @@ Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` for each job.
 
 #### 3.8 Approval Gate
 - Check `approvals_remaining` in `config.md` (or `approval_count` compared against previously submitted applications if `approvals_remaining` is absent; default `3`).
-- Whenever `approvals_remaining > 0` (or submitted applications < `approval_count`), **stop before clicking Apply or opening any sign-up or application form in Ego**. Show the canonical job URL, tailored CV path and summary, `answers.md`, and `cover.md` (if any) in chat, ask explicitly for user approval to open the form and submit, and end your turn to wait for the user's reply.
+- Whenever `approvals_remaining > 0` (or submitted applications < `approval_count`), **stop before clicking Apply or opening any sign-up or application form in Ego**. Save `notes.md` alongside the checked CV and answers with separate plain lines for `status: awaiting-approval`, `canonical_url:`, `company:`, `role:`, `role_type:`, `gate_result: pass`, `lessons used:` and `tried:`. This is a draft, not a submission: do not count it, decrement approvals, or mark its link processed yet. Show the canonical job URL, tailored CV path and summary, `answers.md`, and `cover.md` (if any) in chat, ask explicitly for user approval to open the form and submit, and end your turn to wait for the user's reply.
 - If the user declines, record `status: needs-you` in `notes.md`, commit, and do not submit.
 
 #### 3.9 Sign In / Account Creation
@@ -91,7 +91,7 @@ Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` for each job.
   3. Work authorisation answer matches `profile/answers.md` (plain line, never a visa type)
   4. All dates — employment start/end dates, graduation date, earliest start date, and any dates the ATS parsed from the CV — match `profile/`. Correct any misparsed date before submitting.
 - Submit the form in Ego, wait for the confirmation page, read the confirmation ID / confirmation text, and close your Ego pages with `await task.finish({ keep: [] })`.
-- Write `notes.md` with separate plain `key: value` lines including `status: submitted`, `company:`, `role:`, `requisition_id:`, `ats:`, `apply_email:`, `submitted_at:` (ISO-8601 UTC), `canonical_url:`, `gate_result: pass`, `lessons used:`, `tried:`, `confirmation_id:`, and `confirmation_text:`. Never write passwords or verification codes into `notes.md` or any workspace file.
+- Write `notes.md` with separate plain `key: value` lines including `status: submitted`, `company:`, `role:`, `role_type:`, `requisition_id:`, `ats:`, `apply_email:`, `submitted_at:` (ISO-8601 UTC), `canonical_url:`, `gate_result: pass`, `lessons used:`, `tried:`, `confirmation_id:`, and `confirmation_text:`. Never write passwords or verification codes into `notes.md` or any workspace file.
 - If `approvals_remaining` in `config.md` is greater than `0`, decrement it by `1`.
 
 #### 3.11 Stop List
