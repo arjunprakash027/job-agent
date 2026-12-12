@@ -21,14 +21,14 @@ Skills describe capabilities rather than vendor-specific tool names. Use the mat
 | Browser automation (read JD, fill & submit ATS form) | Ego browser (`ego-browser` CLI) | Ego browser (`ego-browser` CLI) |
 | OS credential store (macOS Keychain) | `node <pkg>/bin/credential.mjs ensure --service <credential_service> --site <url> --account <email>` (wraps `security find-generic-password` / `security -i` `add-generic-password`, default service `job-agent`, never exposing passwords in CLI args or logs) | Same |
 | LaTeX compile & CV check | `bash <pkg>/check.sh <cv.tex>` | `bash <pkg>/check.sh <cv.tex>` |
-| Grounding check | `node <pkg>/bin/ground.mjs <workspace> <cv.tex> [answers.md] [cover.md]` | `node <pkg>/bin/ground.mjs <workspace> <cv.tex> [answers.md] [cover.md]` |
+| Grounding check | The agent maps each claim to a `profile/` line (no tool) | Same |
 
 ## Locating the Skill Package (`<pkg>`)
 
 Resolve `<pkg>` in this order:
 1. Environment variable `JOB_AGENT_PKG` (check with `printenv JOB_AGENT_PKG`, without `$` expansion, if set and directory exists).
 2. `pkg_path` key in the workspace's `config.md` (if set and directory exists).
-3. Current working directory (if `check.sh` and `bin/ground.mjs` exist here).
+3. Current working directory (if `check.sh` and `template.tex` exist here).
 
 ## Non-Negotiable Rules
 

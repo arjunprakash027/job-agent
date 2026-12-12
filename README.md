@@ -58,11 +58,7 @@ For each job, the agent does this:
    bash check.sh cv.tex
    ```
 
-   It also grounds every claim against `profile/`:
-
-   ```
-   node bin/ground.mjs <workspace> cv.tex answers.md
-   ```
+   It also checks every claim in the CV and answers against `profile/`. A claim with no matching profile line is removed.
 
 4. For the first 3 submissions, it shows you the CV and answers and waits for your approval.
 5. It signs in, fills the form in Ego, and submits. Passwords stay in the macOS Keychain, managed with `node bin/credential.mjs ensure`.

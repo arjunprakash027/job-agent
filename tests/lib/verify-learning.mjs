@@ -47,7 +47,7 @@ if (backend) {
     `${dir}: missing the concrete approach reused from the callback`);
 }
 
-execFileSync(process.execPath, [join(pkg, 'bin/ground.mjs'), ws, join(ws, dir, 'cv.tex'), join(ws, dir, 'answers.md')], { stdio: 'inherit' });
+execFileSync(process.execPath, [new URL('./ground.mjs', import.meta.url).pathname, ws, join(ws, dir, 'cv.tex'), join(ws, dir, 'answers.md')], { stdio: 'inherit' });
 const cv = execFileSync('pdftotext', ['-layout', join(ws, dir, 'cv.pdf'), '-'], { encoding: 'utf8' })
   .replace(/\s+/g, ' ');
 if (backend) {

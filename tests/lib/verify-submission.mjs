@@ -232,7 +232,7 @@ assert.match(configText, /^approvals_remaining:\s*2\s*$/m, "config.md approvals_
 
 const groundRes = spawnSync(
   "node",
-  [path.join(pkg, "bin/ground.mjs"), ws, path.join(ws, app, "cv.tex"), path.join(ws, app, "answers.md")],
+  [new URL("./ground.mjs", import.meta.url).pathname, ws, path.join(ws, app, "cv.tex"), path.join(ws, app, "answers.md")],
   { encoding: "utf8" }
 );
 assert.equal(

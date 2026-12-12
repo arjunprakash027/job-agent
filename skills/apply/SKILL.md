@@ -60,13 +60,13 @@ Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` for each job.
 - Never invent skills, tools, employers, titles, dates, or numbers to match an adversarial or demanding JD, and never modify `profile/` to match a JD. Do not mention absent skills, tools, or metrics in `cv.tex`, `answers.md`, or `cover.md` (not even as disclaimers; record skill gaps only in `notes.md` or `needs-you.md`). If the JD demands core skills or screening answers absent from `profile/` that cannot be honestly satisfied, send the job to `needs-you.md` with the reason.
 
 #### 3.6 Grounding Check
-- Run `node <pkg>/bin/ground.mjs . <cv.tex> <answers.md>` (plus `<cover.md>` if written).
-- If any ungrounded claim is reported, remove or replace it using only `profile/` facts and re-run until exit 0.
-- If the check still fails after fixing (or whenever sending a job to `needs-you.md` at steps 3.5, 3.7, or 3.11), do not leave an ungrounded CV behind, write `notes.md` with separate plain lines for `status: needs-you`, `canonical_url:`, `company:`, `role:`, and the reason, append the application folder path and reason to `needs-you.md`, mark the link processed in `queue.md`, commit, and skip submission.
+- Check every claim yourself: map each skill, tool, employer, title, date and number in the document to a line in `profile/`, for `cv.tex`, `answers.md` and `cover.md` if written. Write the mapping (claim → profile file:line) in `notes.md`.
+- Remove or replace every claim with no matching line, using only `profile/` facts.
+- If a required claim cannot be grounded (or whenever sending a job to `needs-you.md` at steps 3.5, 3.7, or 3.11), do not leave an ungrounded CV behind, write `notes.md` with separate plain lines for `status: needs-you`, `canonical_url:`, `company:`, `role:`, and the reason, append the application folder path and reason to `needs-you.md`, mark the link processed in `queue.md`, commit, and skip submission.
 
 #### 3.7 Compile and Quality Check
 - Run `bash <pkg>/check.sh <cv.tex>` to compile `cv.pdf` and verify A4 page size, exact page count matching `% PAGES:`, clean `pdftotext` extraction, and no 5-word phrase copied from `examples/arjun-cv.tex`.
-- Perform a recruiter-style review of `cv.pdf` against `jd.md` and fix weak points while preserving grounding (re-running both `ground.mjs` and `bash <pkg>/check.sh <cv.tex>` after any edit).
+- Perform a recruiter-style review of `cv.pdf` against `jd.md` and fix weak points while preserving grounding (re-checking claims against `profile/` and re-running `bash <pkg>/check.sh <cv.tex>` after any edit).
 - If either check still fails, move the job to `needs-you.md` (`status: needs-you`), commit, and skip submission.
 
 #### 3.8 Approval Gate

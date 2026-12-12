@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-GROUND_SCRIPT="${1:-$REPO_ROOT/bin/ground.mjs}"
+GROUND_SCRIPT="${1:-$REPO_ROOT/tests/lib/ground.mjs}"
 
 fail() {
   echo "FAIL AC-003: $*" >&2

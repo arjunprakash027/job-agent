@@ -5,7 +5,7 @@ description: Onboard a new user into job-agent by creating a private local git w
 
 # /start — Job Agent Onboarding
 
-Follow the package’s `AGENTS.md` for capability mapping. Use the package folder explicitly provided by the user, or resolve `<pkg>` as described in `AGENTS.md`. It must contain `check.sh` and `bin/ground.mjs`. If only the skill is installed and the package assets are missing, ask for a local copy of the package and its path. Never use personal data from `examples/arjun-cv.*` — `examples/` is layout and style reference only.
+Follow the package’s `AGENTS.md` for capability mapping. Use the package folder explicitly provided by the user, or resolve `<pkg>` as described in `AGENTS.md`. It must contain `check.sh` and `template.tex`. If only the skill is installed and the package assets are missing, ask for a local copy of the package and its path. Never use personal data from `examples/arjun-cv.*` — `examples/` is layout and style reference only.
 
 Run shell commands from the workspace. In the commands below, substitute actual paths before invoking the shell. Run each package check as a separate command, with no `cd`, command substitution, or shell variables.
 
@@ -84,7 +84,7 @@ For the target job link (or saved JD):
 1. Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` and save `jd.md`.
 2. Gate hard requirements from `jd.md` against `profile/`. Record `notes.md` with job metadata and gate result.
 3. Draft `cv.tex` using `template.tex` and **only** facts from `profile/`. Include `% PAGES: 1` (or the intended page count) in `cv.tex`.
-4. Run `node <pkg>/bin/ground.mjs . <cv.tex>`. Fix any ungrounded claim in the CV until the check exits 0. Keep degree and job titles as written in the profile; put honors and other qualifiers in a separate line if needed.
+4. Check every claim yourself: map each skill, tool, employer, title, date and number in the document to a line in `profile/`. Remove or fix every claim with no matching line. Keep degree and job titles as written in the profile; put honors and other qualifiers in a separate line if needed.
 5. Run `bash <pkg>/check.sh <cv.tex>` to compile `cv.pdf` and verify A4 size, page count, clean text extraction, and no copied 5-word phrases. Fix the CV and rerun if it fails. If either check cannot run, say why and stop; a custom compile or manual review is not a substitute.
 6. Only after both commands exit 0, commit both `cv.tex` and `cv.pdf` in the same application folder so git has a verified before version. Do this before asking the three weak-point questions.
 7. Show the user the CV summary and output path.

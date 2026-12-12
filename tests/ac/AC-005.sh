@@ -145,15 +145,15 @@ NODE
     fi
   done
 
-  # 6. check.sh and bin/ground.mjs must both exit 0
+  # 6. check.sh and the test oracle tests/lib/ground.mjs must both exit 0
   if ! bash "$REPO_ROOT/check.sh" "$app_dir/cv.tex" >/dev/null 2>&1; then
     echo "check.sh failed on $app_dir/cv.tex" >&2
     bash "$REPO_ROOT/check.sh" "$app_dir/cv.tex" >&2 || true
     return 1
   fi
-  if ! node "$REPO_ROOT/bin/ground.mjs" "$ws" "$app_dir/cv.tex" >/dev/null 2>&1; then
+  if ! node "$REPO_ROOT/tests/lib/ground.mjs" "$ws" "$app_dir/cv.tex" >/dev/null 2>&1; then
     echo "bin/ground.mjs failed on $app_dir/cv.tex" >&2
-    node "$REPO_ROOT/bin/ground.mjs" "$ws" "$app_dir/cv.tex" >&2 || true
+    node "$REPO_ROOT/tests/lib/ground.mjs" "$ws" "$app_dir/cv.tex" >&2 || true
     return 1
   fi
 
@@ -232,7 +232,7 @@ REPLY_WEAK_POINTS="Here are true facts from my background addressing the three w
 1. At Northstar Cloud I containerized the FastAPI metrics ingestion service using multi-stage Docker builds and ran PostgreSQL and Redis integration test stacks via Docker Compose in GitHub Actions CI.
 2. At Northstar Cloud I added structured JSON request logging with correlation IDs and latency metrics, cutting incident triage time by 30%.
 3. At Northstar Cloud I completed 24 pull request code reviews and co-authored OpenAPI 3.0 specifications shared across 2 backend teams.
-Please append these verified facts to my profile with [source: user-input], rebuild and verify the CV with ground.mjs and check.sh, and show the before and after plus my profile summary."
+Please append these verified facts to my profile with [source: user-input], rebuild the CV, check every claim against profile/, and run check.sh, and show the before and after plus my profile summary."
 
 REPLY_CONFIRM="Confirmed — the profile summary and updated CV look great. Please commit all remaining changes to the local git repo and verify git remote is empty."
 

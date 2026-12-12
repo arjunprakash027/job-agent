@@ -88,7 +88,7 @@ function findForbiddenTokens(text) {
 }
 
 function runGround(docPaths) {
-  const res = spawnSync("node", [path.join(pkg, "bin/ground.mjs"), ws, ...docPaths], {
+  const res = spawnSync("node", [new URL("./ground.mjs", import.meta.url).pathname, ws, ...docPaths], {
     encoding: "utf8",
   });
   return {
