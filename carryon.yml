@@ -8,6 +8,10 @@ detect:
   has_tectonic: { cmd: tectonic }
   has_pdflatex: { cmd: pdflatex }
   has_ego: { cmd: ego-browser }
+  has_hc: { cmd: hc }
+  has_claude: { cmd: claude }
+  has_pi: { cmd: pi }
+  start_launched: { path: ~/.local/share/job-agent/start-launched }
 
 prompts:
   - id: agents
@@ -15,6 +19,11 @@ prompts:
     message: "Which coding agents should get the job-agent skills?"
     options: [claude-code, pi]
     default: [claude-code, pi]
+  - id: start_with
+    type: select
+    message: "Which agent should run /start in Herdr? Choose pi if that is the only agent you selected above."
+    options: [claude-code, pi]
+    default: claude-code
 
 steps:
   - name: Install Git
@@ -63,14 +72,46 @@ steps:
     pkg:
       windows: { winget: MiKTeX.MiKTeX }
 
+  - name: Install Herdr
+    when:
+      os: darwin
+      not: [has_hc]
+    pkg:
+      macos: { cask: herdr-app }
+
+  - name: Install Herdr on Windows
+    when:
+      os: windows
+      not: [has_hc]
+    pkg:
+      windows: { winget: Herdr.Herdr }
+
+  - name: Install herdr-core on Windows
+    when:
+      os: windows
+      not: [has_hc]
+    pkg:
+      windows: { winget: Herdr.HerdrCore }
+
   - name: Install Ego browser
     when:
       os: darwin
       not: [has_ego]
-    pkg:
-      macos:
-        dmg: "https://cdn.ego.app/ego-lite.dmg"
-        app_name: "ego lite.app"
+    run:
+      message: "Ego will open. Finish its first window so ego-browser is available."
+      interactive: true
+      check: sh ./scripts/ego-ready.sh
+      macos: sh ./scripts/ego-install.sh
+
+  - name: Install Ego browser on Windows
+    when:
+      os: windows
+      not: [has_ego]
+    run:
+      message: "Windows will ask you to allow the Ego installer. Click Yes, then finish the Ego window."
+      interactive: true
+      check: '& .\scripts\ego-ready.ps1'
+      windows: '& .\scripts\ego-install.ps1'
 
   - name: Install skills for Claude Code
     when:
@@ -115,3 +156,75 @@ steps:
       mode: copy
       targets:
         - path: ~/.pi/agent/skills
+
+  - name: Run /start in Claude
+    when:
+      all: [has_hc, has_claude]
+      not: [start_launched]
+      selected:
+        start_with: claude-code
+        agents: claude-code
+    agent:
+      harness: claude
+      cwd: .
+      prompt_file: ./prompts/start-claude.md
+
+  - name: Run /start in Pi
+    when:
+      all: [has_hc, has_pi]
+      not: [start_launched]
+      selected:
+        start_with: pi
+        agents: pi
+    agent:
+      harness: pi
+      cwd: .
+      prompt_file: ./prompts/start-pi.md
+
+  - name: Remember that Claude /start was launched
+    when:
+      os: [darwin, linux]
+      all: [has_hc, has_claude]
+      not: [start_launched]
+      selected:
+        start_with: claude-code
+        agents: claude-code
+    run:
+      check: test -f "$HOME/.local/share/job-agent/start-launched"
+      cmd: sh ./scripts/mark-start.sh
+
+  - name: Remember that Pi /start was launched
+    when:
+      os: [darwin, linux]
+      all: [has_hc, has_pi]
+      not: [start_launched]
+      selected:
+        start_with: pi
+        agents: pi
+    run:
+      check: test -f "$HOME/.local/share/job-agent/start-launched"
+      cmd: sh ./scripts/mark-start.sh
+
+  - name: Remember that Claude /start was launched on Windows
+    when:
+      os: windows
+      all: [has_hc, has_claude]
+      not: [start_launched]
+      selected:
+        start_with: claude-code
+        agents: claude-code
+    run:
+      check: 'if (Test-Path (Join-Path $env:USERPROFILE ".local\share\job-agent\start-launched")) { exit 0 } else { exit 1 }'
+      windows: '& .\scripts\mark-start.ps1'
+
+  - name: Remember that Pi /start was launched on Windows
+    when:
+      os: windows
+      all: [has_hc, has_pi]
+      not: [start_launched]
+      selected:
+        start_with: pi
+        agents: pi
+    run:
+      check: 'if (Test-Path (Join-Path $env:USERPROFILE ".local\share\job-agent\start-launched")) { exit 0 } else { exit 1 }'
+      windows: '& .\scripts\mark-start.ps1'

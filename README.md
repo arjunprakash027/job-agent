@@ -27,7 +27,7 @@ npx skills add <repo>
 
 This installs three skills: `/start`, `/apply`, and `/sync`.
 
-Or let Carryon install the skills and the missing tools. Clone this repo and run `carryon` in it. Carryon asks which agents you use, then installs only what is missing: Git, Node.js, pdftotext, a LaTeX compiler, and the three skills. On macOS it can also install the Ego browser. A second run changes nothing that is already in place.
+Or let Carryon do the setup. Clone this repo and run `carryon` in a terminal. It installs Git, Node.js, pdftotext, a LaTeX compiler, Herdr, and Ego when they are missing, installs the three skills, and opens `/start` in Herdr. On Windows, Ego shows a permission prompt: click Yes, then finish the Ego window. Gmail still needs you during `/start`. A later run does not open `/start` again.
 
 Carryon must understand structured `when:` blocks. If `carryon validate` fails on `when:`, the binary is the old `0.1.0-alpha` installer and is too old. Install a current build from https://github.com/arjunprakash027/carryon.
 
