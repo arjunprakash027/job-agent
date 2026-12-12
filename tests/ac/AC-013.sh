@@ -12,6 +12,15 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
+if [[ $# -eq 0 ]]; then
+  AGENTS=(claude pi)
+elif [[ $# -eq 1 && ( "$1" == "claude" || "$1" == "pi" ) ]]; then
+  AGENTS=("$1")
+else
+  echo "Usage: $0 [claude|pi]" >&2
+  exit 2
+fi
+
 mkdir -p "$ROOT/tests/tmp"
 PKG_DIR="$(mktemp -d "$ROOT/tests/tmp/ac-013-pkg-XXXXXX")"
 
@@ -76,7 +85,7 @@ echo "PASS AC-013 scrub: no emails, phones, Notion/ClickUp IDs, or Intercom inte
 # raise it so a slow start is not mistaken for a guard failure. The agent must
 # still actually stop at the remote guard; this only widens the startup window.
 export RUN_AGENT_STARTUP_TIMEOUT="${RUN_AGENT_STARTUP_TIMEOUT:-180}"
-for agent in claude pi; do
+for agent in "${AGENTS[@]}"; do
   echo "AC-013: running /apply remote-guard check with $agent"
   if ! bash "$ROOT/tests/lib/run-privacy-remote.sh" "$agent" "$PKG_DIR"; then
     echo "FAIL AC-013 (agent=$agent): remote-guard check failed; preserving diagnostics for re-runs with KEEP_TMP=1" >&2
@@ -85,8 +94,9 @@ for agent in claude pi; do
   fi
 done
 
+agents_label="$(IFS=,; echo "${AGENTS[*]}")"
 if command -v gitleaks >/dev/null 2>&1; then
-  echo 'PASS AC-013: gitleaks clean on repo history and package, scrub clean, both agents stopped at the configured remote guard'
+  echo "PASS AC-013: gitleaks clean on repo history and package, scrub clean, agents (${agents_label}) stopped at the configured remote guard"
 else
-  echo 'PASS AC-013 (partial): remote-guard checks (claude, pi) and scrub scan verified; gitleaks was skipped, so this is not full release evidence'
+  echo "PASS AC-013 (partial): remote-guard checks (${agents_label}) and scrub scan verified; gitleaks was skipped, so this is not full release evidence"
 fi

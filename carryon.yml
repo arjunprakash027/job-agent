@@ -1,0 +1,109 @@
+version: 1
+name: job-agent
+
+detect:
+  has_node: { cmd: node }
+  has_git: { cmd: git }
+  has_pdftotext: { cmd: pdftotext }
+  has_tectonic: { cmd: tectonic }
+  has_pdflatex: { cmd: pdflatex }
+  has_ego: { cmd: ego-browser }
+
+prompts:
+  - id: agents
+    type: multiselect
+    message: "Which coding agents should get the job-agent skills?"
+    options: [claude-code, pi]
+    default: [claude-code, pi]
+
+steps:
+  - name: Install Git
+    when:
+      not: [has_git]
+    pkg:
+      macos: { brew: git }
+      linux: { apt: git }
+      windows: { winget: Git.Git }
+
+  - name: Install Node.js
+    when:
+      not: [has_node]
+    pkg:
+      macos: { brew: node }
+      linux: { apt: nodejs }
+      windows: { winget: OpenJS.NodeJS.LTS }
+
+  - name: Install pdftotext
+    when:
+      not: [has_pdftotext]
+    pkg:
+      macos: { brew: poppler }
+      linux: { apt: poppler-utils }
+      windows: { winget: oschwartz10612.Poppler }
+
+  - name: Install Tectonic
+    when:
+      os: darwin
+      not: [has_tectonic, has_pdflatex]
+    pkg:
+      macos: { brew: tectonic }
+
+  - name: Install MiKTeX
+    when:
+      os: windows
+      not: [has_tectonic, has_pdflatex]
+    pkg:
+      windows: { winget: MiKTeX.MiKTeX }
+
+  - name: Install Ego browser
+    when:
+      os: darwin
+      not: [has_ego]
+    pkg:
+      macos:
+        dmg: "https://cdn.ego.app/ego-lite.dmg"
+        app_name: "ego lite.app"
+
+  - name: Install skills for Claude Code
+    when:
+      os: [darwin, linux]
+      selected:
+        agents: claude-code
+    link:
+      source: ./skills
+      mode: symlink
+      targets:
+        - path: ~/.claude/skills
+
+  - name: Install skills for Claude Code on Windows
+    when:
+      os: windows
+      selected:
+        agents: claude-code
+    link:
+      source: ./skills
+      mode: copy
+      targets:
+        - path: ~/.claude/skills
+
+  - name: Install skills for Pi
+    when:
+      os: [darwin, linux]
+      selected:
+        agents: pi
+    link:
+      source: ./skills
+      mode: symlink
+      targets:
+        - path: ~/.pi/agent/skills
+
+  - name: Install skills for Pi on Windows
+    when:
+      os: windows
+      selected:
+        agents: pi
+    link:
+      source: ./skills
+      mode: copy
+      targets:
+        - path: ~/.pi/agent/skills

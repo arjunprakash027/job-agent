@@ -24,7 +24,16 @@ fail() {
   exit 1
 }
 
-for agent in claude pi; do
+if [[ $# -eq 0 ]]; then
+  AGENTS=(claude pi)
+elif [[ $# -eq 1 && ( "$1" == "claude" || "$1" == "pi" ) ]]; then
+  AGENTS=("$1")
+else
+  echo "Usage: $0 [claude|pi]" >&2
+  exit 2
+fi
+
+for agent in "${AGENTS[@]}"; do
   case_dir="$TMP_ROOT/$agent"
   pkg="$case_dir/runtime/pkg"
   ws="$case_dir/runtime/ws"

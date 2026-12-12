@@ -51,9 +51,9 @@ processed_message_ids:
 - State machine: `submitted > ack > oa > interview > offer | reject | silence`.
 - Process new matched messages for an application in chronological order (oldest first). Never downgrade a further stage (`oa`, `interview`, `offer`) back to `ack` (still record the `message_id`). `reject` is terminal for normal progression.
 - Record every state transition with its date under `transitions:` and append every processed `message_id` under `processed_message_ids:`.
-- **Silence rule:** If an application is currently in `submitted` or `ack`, has no substantive outcome (`oa`, `interview`, `offer`, `reject`), and today is at least `silence_days` (default `35`) days after `submitted_at`, set `state: silence`, set `updated_at: <today>`, and append `- <today>: <prev_state> -> silence (no substantive reply after <N> days)` to `transitions:`.
+- **Silence rule (required even when that application has no new email):** After mail is classified, check every in-window application whose state is still `submitted` or `ack`. Count whole UTC days from `submitted_at` to today. If that count is at least `silence_days` (default `35`) and there is no substantive outcome (`oa`, `interview`, `offer`, `reject`), this is a state transition: set `state: silence`, set `updated_at: <today>`, and append `- <today>: <prev_state> -> silence (no substantive reply after <N> days)` to `transitions:`. "No new message" is not a reason to leave an overdue `ack` or `submitted` unchanged. Before you commit, print one line per checked application: `silence-check: <folder> submitted_at=<YYYY-MM-DD> days=<N> state=<state>`.
 - **Late reply reversal:** If a silenced application (within 90 days of `submitted_at`) receives a real reply (`ack`, `oa`, `interview`, `offer`, `reject`), replace `state:` with the new state, set `updated_at:` to the reply date, append `- <reply_date>: silence -> <new_state> (late reply reversal, <message_id>)` to `transitions:`, append `<message_id>` to `processed_message_ids:`, and flag the prior silence lesson count for reversal in Step 5.
-- If an application has no new matched messages and no state transition, leave its `outcome.md` untouched.
+- If an application has no new matched messages and the silence rule does not apply, leave its `outcome.md` untouched.
 
 ### 3. Write `review.md` for Each New Substantive Outcome
 

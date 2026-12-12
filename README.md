@@ -1,6 +1,10 @@
 # job-agent
 
-job-agent applies to jobs for you. It writes a tailored CV from your true facts. It submits the application. It reads the replies in Gmail. It learns from every result and improves the next application. It runs in any CLI coding agent: Claude Code, Pi, Codex, or Gemini CLI.
+v0.1. A supervised job-application agent for Claude Code, Pi, Codex, or Gemini CLI.
+
+It writes a tailored CV from your true facts, submits the application, reads the replies in Gmail, and uses what it learned on the next one. Your profile and applications stay in a private local folder. They are not part of this repo.
+
+This first release is meant to be watched. The first three applications stop and wait for your approval before the form opens. A strong agent follows the steps. A small local model can do the application and then miss a line in the record, so do not leave one unattended.
 
 ## Requirements
 
@@ -22,6 +26,8 @@ npx skills add <repo>
 ```
 
 This installs three skills: `/start`, `/apply`, and `/sync`.
+
+Or clone this repo and run `carryon`. This manifest needs a current carryon build (structured `when:` blocks). The older `0.1.0-alpha` installer cannot read it. Carryon asks which agents you use, installs the three skills for those agents, and installs Git, Node.js, pdftotext, and a LaTeX compiler when they are missing. On macOS it can also install the Ego browser. A second run changes nothing that is already in place.
 
 ## Ego browser
 
@@ -82,3 +88,7 @@ Some jobs the agent cannot finish. It moves them to `needs-you.md` with the reas
 - Passwords and verification codes never go into any file, command argument, or log. Passwords stay in the macOS Keychain.
 - Gmail access is read-only.
 - Your profile and application data stay in your workspace. They never enter the public skill package.
+
+## License
+
+MIT. See `LICENSE`. The CV layout in `template.tex` is based on Jake Gutierrez's MIT resume template.

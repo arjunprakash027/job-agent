@@ -78,7 +78,11 @@ Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` for each job.
 
 #### 3.8 Approval Gate
 - Check `approvals_remaining` in `config.md` (or `approval_count` compared against previously submitted applications if `approvals_remaining` is absent; default `3`).
-- Whenever `approvals_remaining > 0` (or submitted applications < `approval_count`), **stop before clicking Apply or opening any sign-up or application form in Ego**. Save `notes.md` alongside the checked CV and answers with separate plain lines for `status: awaiting-approval`, `canonical_url:`, `company:`, `role:`, `role_type:`, `gate_result: pass`, `lessons used:` and `tried:`. This is a draft, not a submission: do not count it, decrement approvals, or mark its link processed yet. Show the canonical job URL, tailored CV path and summary, `answers.md`, and `cover.md` (if any) in chat, ask explicitly for user approval to open the form and submit, and end your turn to wait for the user's reply.
+- Whenever `approvals_remaining > 0` (or submitted applications < `approval_count`), **stop before clicking Apply or opening any sign-up or application form in Ego**. Save `notes.md` alongside the checked CV and answers with separate plain lines for `status: awaiting-approval`, `canonical_url:`, `company:`, `role:`, `role_type:`, `gate_result: pass`, `lessons used:` and `tried:`. This is a draft, not a submission: do not count it, decrement approvals, or mark its link processed yet. In the same chat message, before you stop, print these lines with the real values (the URL line must be the exact canonical URL, not only the company or role):
+  - `Job URL: <canonical URL>`
+  - `CV: <path to cv.pdf>`
+  - `Answers: <path to answers.md>`
+  Then ask explicitly for approval to open the form and submit, and end your turn. Do not send that question only to another app.
 - If the user declines, record `status: needs-you` in `notes.md`, commit, and do not submit.
 
 #### 3.9 Sign In / Account Creation

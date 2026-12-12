@@ -16,7 +16,7 @@ if [[ ! -x "$HARNESS" ]]; then
 fi
 
 # 2. Verify no -p, --print, or exec mode in tests/lib
-PRINT_RE='(^|[[:space:]"])(-p|--print)([[:space:]"]|$)|[[:space:]]exec[[:space:]]'
+PRINT_RE='(claude|pi|codex)[^|;&]*[[:space:]](-p|--print)([[:space:]"]|$)|codex[[:space:]]+exec'
 if rg -n -- "$PRINT_RE" "$REPO_ROOT/tests/lib" >/dev/null 2>&1; then
   rg -n -- "$PRINT_RE" "$REPO_ROOT/tests/lib" >&2 || true
   fail "forbidden print/exec mode pattern found in tests/lib"
