@@ -173,7 +173,7 @@ Skills describe capabilities ("search Gmail", "open the page in Ego"), not one a
 7. Live: 3 to 5 real jobs Arjun wants, Arjun watching, approval on.
 8. README, scrub check, publish.
 
-## Acceptance check (in Claude Code and in Pi with gemini-4-neon)
+## Acceptance check (in Claude Code and in Pi with openai/gpt-6.2-sol)
 
 1. `npx skills add` installs the three skills in both agents.
 2. `/start` with a fictional CV and a public JD produces a CV that passes `check.sh` in under 10 minutes.
