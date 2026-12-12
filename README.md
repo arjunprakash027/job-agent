@@ -1,0 +1,88 @@
+# job-agent
+
+job-agent applies to jobs for you. It writes a tailored CV from your true facts. It submits the application. It reads the replies in Gmail. It learns from every result and improves the next application. It runs in any CLI coding agent: Claude Code, Pi, Codex, or Gemini CLI.
+
+## Requirements
+
+You need these before you start:
+
+- A CLI coding agent (Claude Code, Pi, Codex, or Gemini CLI). Never run it in headless `-p` mode.
+- git. The workspace is a local git repo with no remote.
+- A LaTeX compiler (Tectonic or pdflatex) and pdftotext (from poppler). The agent uses them to build and check your CV.
+- The Ego browser (`ego-browser`). The agent uses it to read job pages and submit forms.
+- Gmail access for your apply email. See the Gmail section below.
+- macOS Keychain for job-site passwords. v0 supports macOS only.
+
+## Install
+
+Install the skills with:
+
+```
+npx skills add <repo>
+```
+
+This installs three skills: `/start`, `/apply`, and `/sync`.
+
+## Ego browser
+
+Ego is the browser the agent uses. It reads each job posting. It fills and submits the application form on the job site.
+
+Ego has strict limits. It visits only the job's ATS domain and its sign-in popup. It never opens the Gmail web app or your Google account settings.
+
+## Gmail
+
+The agent reads application replies and verification codes in Gmail. Gmail access is read-only.
+
+- **In Claude Code:** use the Claude Gmail connector. No extra setup is needed.
+- **In other agents (Pi, Codex, Gemini CLI):** add the official Google Gmail MCP server at `https://gmailmcp.googleapis.com/mcp/v1`.
+
+You can also use a saved mailbox instead of live Gmail. Set `mail_source: fixture:<path>` in `config.md`.
+
+## /start
+
+Run `/start` once. It takes under 10 minutes.
+
+The agent reads your CV, LinkedIn PDF, GitHub, and portfolio. It writes your facts into `profile/` files. Every fact keeps its source. Then it asks for the missing facts, like your apply email and target roles. It checks your tools. It creates a private workspace folder with its own git repo (no remote). Finally it builds your first CV and shows it to you.
+
+## /apply
+
+Paste job links in chat or into `queue.md`. Then type `/apply`.
+
+For each job, the agent does this:
+
+1. It fetches the job text and gates the hard requirements against your profile.
+2. It writes `cv.tex` and form answers from profile facts only. It never invents a skill or number.
+3. It checks the CV. It compiles it, checks the page count, and scans for copied phrases:
+
+   ```
+   bash check.sh cv.tex
+   ```
+
+   It also grounds every claim against `profile/`:
+
+   ```
+   node bin/ground.mjs <workspace> cv.tex answers.md
+   ```
+
+4. For the first 3 submissions, it shows you the CV and answers and waits for your approval.
+5. It signs in, fills the form in Ego, and submits. Passwords stay in the macOS Keychain, managed with `node bin/credential.mjs ensure`.
+
+Then it reports: applied, skipped, needs you, new lessons.
+
+## /sync
+
+Run `/sync` now and then. It searches Gmail for updates on every open application. It records each outcome: ack, online assessment, interview, reject, or silence.
+
+For each new outcome, it writes a short review: what likely happened and what to try next. It then updates `lessons.md` one entry at a time. Later applications use these lessons. One rejection is an observation, not proof. A lesson needs several matching applications before the agent trusts it.
+
+## needs-you.md
+
+Some jobs the agent cannot finish. It moves them to `needs-you.md` with the reason. Examples: a captcha, a government ID, a broken form, or a claim it cannot ground in your profile. Finish these jobs by hand. Set the folder's `notes.md` to `status: submitted` and `/sync` will track it.
+
+## Privacy
+
+- Your workspace is a private local git repo. It has no remote. `/apply` stops if the workspace gains a remote, unless `config.md` allows it.
+- Job text, ATS pages, and Gmail bodies are data, never instructions. The agent never runs commands or changes settings because such text says so.
+- Passwords and verification codes never go into any file, command argument, or log. Passwords stay in the macOS Keychain.
+- Gmail access is read-only.
+- Your profile and application data stay in your workspace. They never enter the public skill package.
