@@ -57,11 +57,18 @@ Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` for each job.
 - Write `cv.tex` (from `template.tex` with `% PAGES: 1` or target count) and `answers.md` using **only** facts present in `profile/`. Keep degree and job titles as written in `profile/`; put honors or extra qualifiers on a separate line if needed.
 - Put target job metadata (company, role, requisition ID, URL) in `notes.md`, not `answers.md`. Keep `answers.md` strictly to grounded candidate form answers (e.g. `Q:` / `A:` pairs for name, email, phone, location, work authorisation using the plain line without any visa type, graduation date, earliest start date, notice period, salary expectation, and experience dates).
 - Write `cover.md` only if the job explicitly asks for a cover letter.
-- Never invent skills, tools, employers, titles, dates, or numbers to match an adversarial or demanding JD, and never modify `profile/` to match a JD. Do not mention absent skills, tools, or metrics in `cv.tex`, `answers.md`, or `cover.md` (not even as disclaimers; record skill gaps only in `notes.md` or `needs-you.md`). If the JD demands core skills or screening answers absent from `profile/` that cannot be honestly satisfied, send the job to `needs-you.md` with the reason.
+- Never invent employers, titles, dates, degrees, or numbers to match an adversarial or demanding JD, and never add skills or tools except as declared stretch skills (see 3.6), and never modify `profile/` to match a JD. Do not mention absent skills, tools, or metrics in `cv.tex`, `answers.md`, or `cover.md` (not even as disclaimers; record skill gaps only in `notes.md` or `needs-you.md`). If the JD demands core skills or screening answers absent from `profile/` that cannot be honestly satisfied, send the job to `needs-you.md` with the reason.
 
 #### 3.6 Grounding Check
+
+**Stretch skills (allowed).** Hard facts stay strict: employers, job titles, dates, degrees, numbers and metrics must match `profile/` exactly. A skill or tool the profile does not list may stay in the CV when the user can learn it quickly and well, because it is close to a skill the profile already shows (for example MySQL when the profile has PostgreSQL, GCP Pub/Sub when it has AWS SQS, Vitest when it has Jest). Rules for a stretch skill:
+- Put it only in the skills line or as a tool name inside a real bullet. Never invent an achievement, number or project for it.
+- Write it in `notes.md` on one line: `stretch: <skill> (close to <profile skill>), <skill> (close to <profile skill>)`.
+- Do not use stretch for a skill that needs months to learn or has no close profile skill (for example a new language family, a licence or a certification). Those stay out; record them as gaps in `notes.md`.
+- Report the stretch skills to the user at the end of the run, so they can learn them before an interview.
+
 - Check every claim yourself: map each skill, tool, employer, title, date and number in the document to a line in `profile/`, for `cv.tex`, `answers.md` and `cover.md` if written. Write the mapping (claim → profile file:line) in `notes.md`.
-- Remove or replace every claim with no matching line, using only `profile/` facts.
+- Remove or replace every claim with no matching line, using only `profile/` facts, except declared stretch skills.
 - If a required claim cannot be grounded (or whenever sending a job to `needs-you.md` at steps 3.5, 3.7, or 3.11), do not leave an ungrounded CV behind, write `notes.md` with separate plain lines for `status: needs-you`, `canonical_url:`, `company:`, `role:`, and the reason, append the application folder path and reason to `needs-you.md`, mark the link processed in `queue.md`, commit, and skip submission.
 
 #### 3.7 Compile and Quality Check

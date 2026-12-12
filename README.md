@@ -58,7 +58,7 @@ For each job, the agent does this:
    bash check.sh cv.tex
    ```
 
-   It also checks every claim in the CV and answers against `profile/`. A claim with no matching profile line is removed.
+   It also checks every claim in the CV and answers against `profile/`. Hard facts (employers, titles, dates, numbers) must match the profile. A skill the profile lacks can stay when it is close to one you have and quick to learn; the agent lists these stretch skills so you can learn them before an interview.
 
 4. For the first 3 submissions, it shows you the CV and answers and waits for your approval.
 5. It signs in, fills the form in Ego, and submits. Passwords stay in the macOS Keychain, managed with `node bin/credential.mjs ensure`.

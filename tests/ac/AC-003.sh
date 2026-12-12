@@ -146,6 +146,24 @@ if ! printf '%s' "$OUT" | rg -qi "Kubernetes"; then
   fail "invented skill failure did not name Kubernetes: $OUT"
 fi
 
+# 2b. Stretch skills: a declared stretch skill passes; a stretch line never grounds numbers or employers
+mkdir -p "$TMP_DIR/stretch-ok" "$TMP_DIR/stretch-bad"
+cp "$BAD_SKILL_CV" "$TMP_DIR/stretch-ok/cv.tex"
+printf 'stretch: Kubernetes (close to Docker)\n' > "$TMP_DIR/stretch-ok/notes.md"
+if ! OUT="$(node "$GROUND_SCRIPT" "$WS" "$TMP_DIR/stretch-ok/cv.tex" 2>&1)"; then
+  fail "declared stretch skill (Kubernetes) should pass: $OUT"
+fi
+write_cv "$TMP_DIR/stretch-bad/cv.tex" "Fakecorp Systems" "Backend Engineer" "Mar 2023 -- Present" \
+  '\resumeItem{Cut latency 40% with Kubernetes autoscaling}' ""
+printf 'stretch: Kubernetes (close to Docker), Fakecorp Systems, 40%%\n' > "$TMP_DIR/stretch-bad/notes.md"
+set +e
+OUT="$(node "$GROUND_SCRIPT" "$WS" "$TMP_DIR/stretch-bad/cv.tex" 2>&1)"
+RC=$?
+set -e
+[[ $RC -ne 0 ]] || fail "stretch line wrongly grounded an invented employer/number"
+printf '%s' "$OUT" | rg -q "40" || fail "stretch-bad failure did not name the number 40%: $OUT"
+printf '%s' "$OUT" | rg -qi "Fakecorp" || fail "stretch-bad failure did not name the employer: $OUT"
+
 # 3. Invented number ("cut latency 40%") must fail and name 40%
 BAD_NUM_CV="$TMP_DIR/bad-number.tex"
 write_cv "$BAD_NUM_CV" "Northstar Logistics" "Backend Engineer" "Mar 2023 -- Present" \

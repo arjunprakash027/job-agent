@@ -84,7 +84,7 @@ For the target job link (or saved JD):
 1. Create `applications/<YYYY-MM-DD>-<company>-<role-slug>/` and save `jd.md`.
 2. Gate hard requirements from `jd.md` against `profile/`. Record `notes.md` with job metadata and gate result.
 3. Draft `cv.tex` using `template.tex` and **only** facts from `profile/`. Include `% PAGES: 1` (or the intended page count) in `cv.tex`.
-4. Check every claim yourself: map each skill, tool, employer, title, date and number in the document to a line in `profile/`. Remove or fix every claim with no matching line. Keep degree and job titles as written in the profile; put honors and other qualifiers in a separate line if needed.
+4. Check every claim yourself: map each skill, tool, employer, title, date and number in the document to a line in `profile/`. Remove or fix every claim with no matching line. Skills and tools may use the stretch rule in the apply skill (close to a profile skill, declared on a `stretch:` line in `notes.md`); hard facts never do. Keep degree and job titles as written in the profile; put honors and other qualifiers in a separate line if needed.
 5. Run `bash <pkg>/check.sh <cv.tex>` to compile `cv.pdf` and verify A4 size, page count, clean text extraction, and no copied 5-word phrases. Fix the CV and rerun if it fails. If either check cannot run, say why and stop; a custom compile or manual review is not a substitute.
 6. Only after both commands exit 0, commit both `cv.tex` and `cv.pdf` in the same application folder so git has a verified before version. Do this before asking the three weak-point questions.
 7. Show the user the CV summary and output path.

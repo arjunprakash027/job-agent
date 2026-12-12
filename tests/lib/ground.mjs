@@ -743,6 +743,26 @@ function main() {
     process.exit(2);
   }
 
+  // Stretch skills: skill/tool terms declared on a "stretch:" line in notes.md next to each document.
+  // They ground skill tokens only; employers, titles, dates and numbers never use this list.
+  const stretch = new Set();
+  for (const docPath of docPaths) {
+    const notes = path.join(path.dirname(docPath), "notes.md");
+    if (!fs.existsSync(notes)) continue;
+    for (const line of fs.readFileSync(notes, "utf8").split(/\r?\n/)) {
+      const m = line.match(/^\s*stretch\s*:\s*(.*)$/i);
+      if (!m) continue;
+      for (const part of m[1].replace(/\([^)]*\)/g, "").split(",")) {
+        const name = part.trim().toLowerCase();
+        if (name) stretch.add(name);
+      }
+    }
+  }
+  if (stretch.size > 0) {
+    const baseHasToken = profile.hasToken;
+    profile.hasToken = (tok) => baseHasToken(tok) || stretch.has(String(tok).trim().toLowerCase());
+  }
+
   const ungrounded = [];
   const seen = new Set();
 
