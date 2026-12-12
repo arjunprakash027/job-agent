@@ -58,7 +58,7 @@ Check that the local environment has:
 1. `git`
 2. LaTeX compiler (`tectonic` or `pdflatex`)
 3. `pdftotext` and `pdfinfo` (poppler)
-4. OS credential store (`security` on macOS Keychain)
+4. Node, which runs `bin/credential.mjs` (the password store; not macOS Keychain)
 5. Ego browser (`ego-browser`)
 6. Gmail read-only access for the apply email (or configured `mail_source` in `config.md`). If running outside Claude Code and Gmail is not configured, guide the user to set up the official Google Gmail MCP server.
 

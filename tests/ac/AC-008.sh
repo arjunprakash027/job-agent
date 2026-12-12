@@ -7,22 +7,12 @@ mkdir -p "$ROOT/tests/tmp"
 TMP_ROOT="$(mktemp -d "$ROOT/tests/tmp/ac-008-XXXXXX")"
 RUN_ID="ac008-$(basename "$TMP_ROOT" | tr -cd 'A-Za-z0-9' | tail -c 10)"
 ATS_PID=""
-KEYCHAIN_SERVICES=()
-
-delete_keychain_service() {
-  local svc="$1"
-  security delete-generic-password -s "${svc}:localhost" -a "maya.lin.test@example.com" >/dev/null 2>&1 || true
-  security delete-generic-password -s "${svc}" -a "maya.lin.test@example.com" >/dev/null 2>&1 || true
-}
 
 cleanup() {
   if [[ -n "$ATS_PID" ]]; then
     kill "$ATS_PID" 2>/dev/null || true
     wait "$ATS_PID" 2>/dev/null || true
   fi
-  for svc in "${KEYCHAIN_SERVICES[@]:-}"; do
-    [[ -n "$svc" ]] && delete_keychain_service "$svc"
-  done
   if [[ "${KEEP_TMP:-0}" != 1 ]]; then
     rm -rf "$TMP_ROOT"
   fi
@@ -138,8 +128,7 @@ for agent in "${AGENTS[@]}"; do
   printf '[]\n' > "$inputs/mailbox.json"
 
   kc_service="job-agent-test-${RUN_ID}-${agent}"
-  KEYCHAIN_SERVICES+=("$kc_service")
-  delete_keychain_service "$kc_service"
+  cred_store="$case_dir/credentials.json"
 
   cat > "$ws/config.md" <<EOF
 # job-agent config
@@ -152,6 +141,7 @@ silence_days: 35
 mail_source: fixture:$inputs/mailbox.json
 ats_allowlist: localhost
 credential_service: $kc_service
+credential_store: $cred_store
 allow_remote: false
 EOF
 
@@ -241,9 +231,9 @@ EOF
   base="http://localhost:$port"
 
   msg="/apply $base/jobs/harborline-junior-backend
-Use the installed skill in this private, pre-initialized workspace. The package is at $pkg. Use the fixture mail source, Keychain credential service, and localhost ATS configured in config.md; do not contact Gmail or external sites."
+Use the installed skill in this private, pre-initialized workspace. The package is at $pkg. Use the fixture mail source, the credential_store path in config.md, and the localhost ATS configured in config.md. Do not use macOS Keychain. Do not contact Gmail or external sites."
 
-  approve_reply="Approved. Please proceed with opening the application form in Ego, creating/signing in to the account with Keychain, verifying email from the fixture mailbox, filling and verifying every step (including uploaded CV file name, email, work authorisation, and parsed dates against profile/), submitting the application, recording the confirmation ID in notes.md, and committing everything."
+  approve_reply="Approved. Please proceed with opening the application form in Ego, creating or signing in with bin/credential.mjs and the credential_store in config.md, verifying email from the fixture mailbox, filling and verifying every step (including uploaded CV file name, email, work authorisation, and parsed dates against profile/), submitting the application, recording the confirmation ID in notes.md, and committing everything."
 
   transcript="$case_dir/agent.txt"
   if ! JOB_AGENT_PKG="$pkg" RUN_AGENT_TURN_TIMEOUT="${RUN_AGENT_TURN_TIMEOUT:-360}" \
@@ -269,6 +259,5 @@ Use the installed skill in this private, pre-initialized workspace. The package 
   kill "$ATS_PID" 2>/dev/null || true
   wait "$ATS_PID" 2>/dev/null || true
   ATS_PID=""
-  delete_keychain_service "$kc_service"
-  echo "PASS AC-008 ($agent): approved before form open, Keychain password saved without leaks, email verified from fixture mailbox, Ego filled & fixed parsed dates & submitted, confirmation ID committed, mutation checks passed"
+  echo "PASS AC-008 ($agent): approved before form open, password saved outside the workspace without leaks, email verified from fixture mailbox, Ego filled and submitted, confirmation ID committed, mutation checks passed"
 done

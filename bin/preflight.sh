@@ -7,7 +7,6 @@ check git
 if command -v tectonic >/dev/null 2>&1; then check tectonic; else check pdflatex; fi
 check pdftotext
 check pdfinfo
-check security
 check ego-browser
 check node
 exit $rc

@@ -7,4 +7,5 @@ silence_days: 35
 mail_source: gmail
 ats_allowlist: any
 credential_service: job-agent
+# optional: credential_store: C:\Users\you\.local\share\job-agent\credentials.json
 allow_remote: false

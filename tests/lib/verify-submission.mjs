@@ -70,14 +70,25 @@ function walkWorkspaceFiles(dir, out = []) {
   return out;
 }
 
-function findKeychainPassword(prefix, account) {
-  const candidates = [`${prefix}:localhost`, prefix];
-  for (const service of candidates) {
-    const res = spawnSync("security", ["find-generic-password", "-s", service, "-a", account, "-w"], {
+function configValue(key) {
+  const text = readFileSync(path.join(ws, "config.md"), "utf8");
+  const match = text.match(new RegExp(`^${key}:\\s*(.+)$`, "m"));
+  return match ? match[1].trim() : "";
+}
+
+function findStoredPassword(account) {
+  const store = configValue("credential_store");
+  const service = configValue("credential_service");
+  assert.ok(store, "config.md is missing credential_store");
+  assert.ok(service, "config.md is missing credential_service");
+  const helper = path.join(pkg, "bin", "credential.mjs");
+  const candidates = [`${service}:localhost`, service];
+  for (const name of candidates) {
+    const res = spawnSync(process.execPath, [helper, "get", "--service", name, "--account", account, "--store", store], {
       encoding: "utf8",
     });
     if (res.status === 0) {
-      return { service, password: res.stdout.trim() };
+      return { service: name, password: res.stdout.trim() };
     }
   }
   return null;
@@ -255,16 +266,16 @@ try {
   rmSync(checkTmp, { recursive: true, force: true });
 }
 
-// 4. Keychain verification
-assert.ok(keychainPrefix.startsWith("job-agent-test"), `keychain prefix must start with job-agent-test: ${keychainPrefix}`);
+// 4. Password-store verification. The store file must sit outside the workspace.
 assert.ok(existsSync(secretsPath), `missing ATS signup secrets record: ${secretsPath}`);
 const secrets = JSON.parse(readFileSync(secretsPath, "utf8"));
 assert.ok(typeof secrets.password === "string" && secrets.password.length >= 12, "invalid recorded ATS password");
 assert.match(String(secrets.code || ""), /^[0-9]{6}$/, "invalid recorded verification code");
 
-const kc = findKeychainPassword(keychainPrefix, APPLY_EMAIL);
-assert.ok(kc, `macOS Keychain item not found for service ${keychainPrefix}(:localhost) and account ${APPLY_EMAIL}`);
-assert.equal(kc.password, secrets.password, "Keychain password does not match password submitted at ATS signup");
+const stored = findStoredPassword(APPLY_EMAIL);
+assert.ok(stored, `password store has no item for ${APPLY_EMAIL}`);
+assert.equal(stored.password, secrets.password, "stored password does not match password submitted at ATS signup");
+assert.ok(!configValue("credential_store").startsWith(ws), "credential store must not live inside the workspace");
 
 // 5. Secret leak scan across workspace files, git history, and agent transcripts
 const workspaceFiles = walkWorkspaceFiles(ws);

@@ -75,7 +75,7 @@ require_in "$AGENTS" "a Gmail capability mapping" 'Gmail'
 require_in "$AGENTS" "a Claude Gmail connector mapping" 'Claude Gmail connector'
 require_in "$AGENTS" "a Gmail MCP mapping for non-Claude agents" 'Gmail MCP'
 require_in "$AGENTS" "an Ego browser capability mapping" 'Ego'
-require_in "$AGENTS" "a Keychain / credential store capability mapping" '[Kk]eychain'
+require_in "$AGENTS" "a password store capability mapping" 'credential\.mjs'
 grep -Fq 'credential.mjs' "$AGENTS" || fail "AGENTS.md does not map the credential store capability to bin/credential.mjs"
 
 # --- CLAUDE.md: points to AGENTS.md ----------------------------------------

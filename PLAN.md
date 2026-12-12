@@ -26,9 +26,9 @@ the next application. It optimises the callback rate and the interview rate.
 | pdftotext (poppler) | Checks the PDF |
 | Gmail: Claude Gmail connector in Claude Code; official Google Gmail MCP in other agents | Reads outcomes and verification codes (read-only) |
 | Ego browser | Reads job pages and submits applications |
-| macOS Keychain | Stores job-site passwords |
+| `bin/credential.mjs` | Stores job-site passwords in the user profile on Windows and macOS. Not the macOS Keychain. |
 
-v0 supports macOS only (`check.sh` and Keychain). Windows (Credential Manager, a cross-platform check script) comes after v0.
+v0 runs on macOS and Windows. `check.sh` is a bash script; on Windows run it from Git Bash.
 
 Not used: Notion, ClickUp, EV scoring, a database, daily schedules, separate agents, LinkedIn automation.
 
