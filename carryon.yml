@@ -35,11 +35,19 @@ steps:
 
   - name: Install pdftotext
     when:
+      os: [darwin, linux]
       not: [has_pdftotext]
     pkg:
       macos: { brew: poppler }
       linux: { apt: poppler-utils }
-      windows: { winget: oschwartz10612.Poppler }
+
+  - name: Install pdftotext on Windows
+    when:
+      os: windows
+      not: [has_pdftotext]
+    run:
+      check: 'if (Get-Command pdftotext -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }'
+      windows: '& .\scripts\install-pdftotext.ps1'
 
   - name: Install Tectonic
     when:

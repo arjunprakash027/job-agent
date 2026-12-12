@@ -2,6 +2,17 @@
 
 This repository is the **job-agent** skill package. It provides three agent-agnostic skills (`/start`, `/apply`, `/sync`) plus CV templates, verification scripts, and starter workspace files.
 
+## Getting started
+
+If you were asked to install or try job-agent, use Carryon. Do not install Git, Node, Poppler, or LaTeX by hand when `carryon.yml` can do it.
+
+1. Run `carryon validate` in this repo. A failure that mentions `when:` means the Carryon binary is too old (`0.1.0-alpha`). Stop and say so.
+2. Run `carryon`. It asks which agents should receive the skills, then installs only missing tools and copies or links `skills/start`, `skills/apply`, and `skills/sync`. On Windows the skills are copied. On macOS and Linux they are symlinked. pdftotext is installed only if the `pdftotext` command is missing, and the check is the command itself, not a package-manager listing.
+3. Run `carryon` again. Every step must be skipped or already satisfied.
+4. Confirm `pdftotext -v` works and that `tectonic` or `pdflatex` is on PATH.
+5. Have the person run `/start` in Claude Code, or `/skill:start` in Pi. Never start either agent with `-p` or `--print`. `/start` creates a private local git workspace with no remote. Do not put their profile or applications in this public repo.
+6. After that, `/apply` submits jobs and `/sync` reads outcomes. Unfinished jobs go to `needs-you.md`.
+
 ## Skills
 
 | Capability | Claude Code | Pi | Codex / Gemini CLI |

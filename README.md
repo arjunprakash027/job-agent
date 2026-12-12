@@ -27,7 +27,36 @@ npx skills add <repo>
 
 This installs three skills: `/start`, `/apply`, and `/sync`.
 
-Or clone this repo and run `carryon`. This manifest needs a current carryon build (structured `when:` blocks). The older `0.1.0-alpha` installer cannot read it. Carryon asks which agents you use, installs the three skills for those agents, and installs Git, Node.js, pdftotext, and a LaTeX compiler when they are missing. On macOS it can also install the Ego browser. A second run changes nothing that is already in place.
+Or let Carryon install the skills and the missing tools. Clone this repo and run `carryon` in it. Carryon asks which agents you use, then installs only what is missing: Git, Node.js, pdftotext, a LaTeX compiler, and the three skills. On macOS it can also install the Ego browser. A second run changes nothing that is already in place.
+
+Carryon must understand structured `when:` blocks. If `carryon validate` fails on `when:`, the binary is the old `0.1.0-alpha` installer and is too old. Install a current build from https://github.com/arjunprakash027/carryon.
+
+```
+# macOS or Linux
+curl -fsSL https://raw.githubusercontent.com/arjunprakash027/carryon/main/install.sh | bash
+
+# Windows PowerShell
+irm https://raw.githubusercontent.com/arjunprakash027/carryon/main/install.ps1 | iex
+```
+
+Then:
+
+```
+git clone https://github.com/arjunprakash027/job-agent.git
+cd job-agent
+carryon
+```
+
+### For an agent
+
+If you were asked to set this up, do not install packages by hand when Carryon can do it.
+
+1. In this repo, run `carryon validate`. If that fails, the Carryon binary is too old. Stop and say so.
+2. Run `carryon`. It asks which agents to install the skills for, then installs only missing tools. Do not pass `-p` or `--print` to Claude or Pi.
+3. Run `carryon` again. Every step should be skipped or already satisfied. That is a finished install.
+4. Check `pdftotext -v` and `git --version`. A LaTeX compiler (`tectonic` or `pdflatex`) must also be on PATH.
+5. Tell the person to open this repo in their agent and run `/start` (Pi: `/skill:start`). That creates their private workspace. Do not copy their profile into this public repo.
+6. After `/start`, new jobs are `/apply`. Replies are `/sync`. Jobs the agent cannot finish are listed in `needs-you.md`.
 
 ## Ego browser
 
